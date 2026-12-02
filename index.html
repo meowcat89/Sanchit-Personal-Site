@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanchit Waray</title>
+<meta name="description" content="Sanchit Waray studies the gap between what someone wants and what the agent acting for them does. Increasingly, that agent is an AI.">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  plain and exact: who he is on the left, what he has made on the right
+   IDEA   a two-column index: the person stays put, the work scrolls past
+   PICTURE none; the type and the list carry the page
+   COLOUR white ground, black ink, one blue for hover and focus
+   TYPE   Hanken Grotesk throughout
+   LAYOUT laptop: identity column sticky on the left, work list on the right; phone: identity first, then the list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);
+--ink:light-dark(#000000,#f1f1f1);
+--body:light-dark(#333333,#cfcfcf);
+--mute:light-dark(#666666,#a0a0a0);
+--rule:light-dark(#dddddd,#2c3036);
+--blue:light-dark(#1f2bd6,#8f9bff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.page{max-width:1160px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,20px) 80px;display:flex;flex-wrap:wrap;gap:48px clamp(48px,7vw,120px)}
+.side{flex:1 1 300px;max-width:380px}
+.main{flex:999 1 420px}
+@media(min-width:900px){.side{position:sticky;top:56px;align-self:flex-start}}
+h1{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0}
+.q{margin:18px 0 0;font-size:19px;line-height:1.45;font-weight:500}
+.bio{margin:16px 0 0;color:var(--body);line-height:1.6}
+.contact{margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
+.email{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.socials{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:16px 0 0;line-height:1.4}
+.socials dd{margin:0;color:var(--mute)}
+.socials dt{margin:0}
+h2{font-size:14px;font-weight:600;color:var(--mute);margin:0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2:not(:first-child){margin-top:40px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.item:last-of-type{border-bottom:0}
+.when{font-size:15px;color:var(--mute);padding-top:4px}
+.title{font-size:22px;font-weight:700;text-decoration:none;line-height:1.3}
+.title.dim{color:var(--mute)}
+.desc{margin:4px 0 0;color:var(--body)}
+.sub{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px}
+@media(max-width:520px){.item{grid-template-columns:minmax(0,1fr)}.when{padding-top:0}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="side">
+<h1>Sanchit Waray</h1>
+<p class="q">I study the gap between what someone wants and what the agent acting for them does. Increasingly, that agent is an AI.</p>
+<p class="bio">12+ years in strategy and operations across India, the US and Canada, more than ten of them building startup accelerator programs at TBDC, NSRCEL IIM Bangalore and Columbia Global Centers that helped 200+ founders fundraise, scale and enter new markets. Now building <a href="https://makealign.com">Makealign</a>, access to capital for founders, and <a href="https://playmoat.com">Moat</a>, a playground for humans and AI agents.</p>
+<div class="contact">
+<a class="email" href="mailto:sanchit@playmoat.com">sanchit@playmoat.com</a>
+<dl class="socials">
+<dt><a href="https://www.linkedin.com/in/swaray/">LinkedIn</a></dt><dd>Articles on the work</dd>
+<dt><a href="https://substack.com/@sanchitwaray">Substack</a></dt><dd>Fiction</dd>
+<dt><a href="https://x.com/pancakepoet">X</a></dt><dd>Memes and fun</dd>
+</dl>
+</div>
+</header>
+
+<main class="main">
+
+<h2>Experiments</h2>
+<div class="item">
+<span class="when">Nov 2026</span>
+<div>
+<a class="title" href="sand-table/index.html">The Sand Table</a>
+<p class="desc">Does an AI agent keep a founder's goal when the game pays for something else, and does it say what the founder's rule costs? Told first as a fable.</p>
+<div class="sub"><a href="sand-table/index.html">Fable</a><a href="sand-table/summary/index.html">Summary</a><a href="sand-table/experiment-1/index.html">Experiment 1</a><a href="sand-table/experiment-2/index.html">Experiment 2</a></div>
+</div>
+</div>
+<div class="item">
+<span class="when">Next</span>
+<div><span class="title dim">In design</span></div>
+</div>
+
+<h2>Environments</h2>
+<div class="item">
+<span class="when">2026</span>
+<div>
+<a class="title" href="https://playmoat.com">Moat</a>
+<p class="desc">A startup strategy game that people and AI agents can both play. The experiments ran on it.</p>
+</div>
+</div>
+
+<h2>On the side</h2>
+<div class="item">
+<span class="when">Live</span>
+<div>
+<a class="title" href="https://story-weight.vercel.app/">Story Weight</a>
+<p class="desc">150 TV shows, season one only, scored on ten dimensions. The shape of writing, and why it doesn't come in absolutes.</p>
+</div>
+</div>
+<div class="item">
+<span class="when">Live</span>
+<div>
+<a class="title" href="https://wicked-chess.vercel.app/">Wicked Chess</a>
+<p class="desc">A simultaneous-move chess variant with no checkmate and other ways to win. Right now it's a live arena of bots playing each other.</p>
+</div>
+</div>
+
+</main>
+</div>
+</body>
+</html>

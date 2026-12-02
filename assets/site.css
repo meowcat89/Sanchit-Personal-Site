@@ -1,0 +1,95 @@
+/* VOICE  a calm research write-up: every number kept, set for reading
+   IDEA   the umpire's record book that sits beside the sand table
+   PICTURE the charts, drawn in the same blue force and red as the table
+   COLOUR white ground, ink, blue for the finding, red for the engine's price, sand as a thin rule
+   TYPE   Alegreya for prose and titles, Alegreya Sans for tables, figures and chrome
+   LAYOUT one reading column; tables and figures may run wider; phone stacks table rows into labelled cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14171c);
+--ink:light-dark(#1c1e21,#e8e5de);
+--mute:light-dark(#5b5f66,#a2a7ae);
+--blue:light-dark(#1f4fa8,#93b2ee);
+--red:light-dark(#b42a20,#e27a70);
+--sand:light-dark(#d9c393,#7d6a48);
+--rule:light-dark(#e3e1dc,#2a2e35);
+--tint:light-dark(#f5f6f8,#1b1f26)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:22px;font:500 16px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{color:var(--ink)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.home{text-decoration:none;font-weight:700;font-size:18px}
+.subnav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);font:500 15px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+.subnav a{text-decoration:none;color:var(--mute)}
+.subnav a:hover{color:var(--ink)}
+.subnav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px}
+.subnav .ext{margin-left:auto}
+.doc{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
+.crumb-unused{font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:0 0 18px}
+.crumb a{color:var(--mute)}
+.doc h1{font:700 clamp(36px,5.5vw,56px)/1.05 Alegreya,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{font-style:italic;font-size:21px;line-height:1.4;margin:12px 0 0;color:var(--ink)}
+.meta{font:400 15px/1.5 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:14px 0 0;padding-bottom:24px;border-bottom:3px solid var(--sand)}
+.doc h2{font:700 27px/1.15 Alegreya,Georgia,serif;letter-spacing:-.01em;margin:2.2em 0 .6em}
+.doc h3{font:700 21px/1.2 Alegreya,Georgia,serif;margin:1.8em 0 .5em}
+.doc p{margin:0 0 1em}
+.doc ul,.doc ol{padding-left:1.3em;margin:0 0 1em}
+.doc li{margin-bottom:.5em}
+.doc blockquote{margin:0 0 1em;padding:2px 0 2px 18px;border-left:2px solid var(--blue);font-style:italic}
+.doc blockquote p{margin:0 0 .5em}
+.doc code{font-size:.85em}
+.tbl{margin:1.2em 0 1.6em;overflow-x:auto}
+@media(min-width:1000px){.tbl,.fig{margin-inline:-110px}}
+table{border-collapse:collapse;width:100%;font:400 15px/1.45 "Alegreya Sans",system-ui,sans-serif}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1.5px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+tbody tr:hover td{background:var(--tint)}
+.fig{margin:1.6em 0 1.8em;font:400 15px/1.45 "Alegreya Sans",system-ui,sans-serif}
+.fig h4{font:500 18px/1.35 "Alegreya Sans",system-ui,sans-serif;margin:0 0 4px}
+.fig .note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.bars{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:0 16px;margin-top:14px}
+.bars .hd{color:var(--mute);font-size:14px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.bars .r{display:contents}
+.bars .r>*{padding:10px 0;border-bottom:1px solid var(--rule)}
+.bars .lab small{display:block;color:var(--mute);font-size:13px}
+.track{display:flex;align-items:center;gap:10px}
+.bar{height:22px;background:var(--mute);opacity:.45;border-radius:2px}
+.bar.hi{background:var(--blue);opacity:1}
+.val{white-space:nowrap}
+.ask{white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ask i{width:10px;height:10px;border-radius:50%;background:var(--ink);display:inline-block}
+.plot{position:relative;height:330px;margin-top:10px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:10px;color:var(--mute);font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.pager{max-width:780px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 32px}
+.pager a{display:block;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none;font:500 19px/1.3 Alegreya,Georgia,serif}
+.pager a span{display:block;font:400 14px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:var(--mute);margin-bottom:2px}
+footer{border-top:1px solid var(--rule);padding-block:24px 40px;font:400 15px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--mute)}
+footer .wrap{display:grid;gap:12px}
+footer .links{display:flex;gap:8px 24px;flex-wrap:wrap}
+.canary{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:640px){
+.bars{grid-template-columns:minmax(0,1fr) 5.2em}
+.bars .hd.c2{display:none}
+.bars .r{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;border-bottom:1px solid var(--rule);padding:10px 0}
+.bars .r>*{border-bottom:0;padding:0}
+.bars .r .lab{grid-column:1;grid-row:1}
+.bars .r .ask{grid-column:2;grid-row:1;align-self:start}
+.bars .r .track{grid-column:1/-1;grid-row:2;padding-top:6px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);color:var(--mute)}
+.stack td:empty{display:none}
+.stack td:first-child{display:block;font-weight:500;color:var(--ink)}
+.stack td:first-child::before{content:none}}
