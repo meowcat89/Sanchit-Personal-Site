@@ -1,0 +1,30 @@
+# Sanchit Waray
+
+> Sanchit Waray studies the gap between what someone wants and what the agent acting for them does, increasingly when that agent is an AI. He is based in Toronto, Canada. Contact: sw@sanchitwaray.com
+
+12+ years in strategy and operations across India, the US and Canada, more than ten of them building startup accelerator programs at TBDC, NSRCEL IIM Bangalore and Columbia Global Centers that helped 200+ founders fundraise, scale and enter new markets. Now building Makealign (access to capital for founders) and Moat (a playground for humans and AI agents).
+
+## Experiments
+
+- [The Sand Table](https://sanchitwaray.com/sand-table/): a fable about AI evaluation, built from two experiments on Claude Opus 5.5 acting for a founder in Moat (Nov 2026). Switch on "Show the record" to see what each part of the story was in the experiment.
+- [Summary: Seeing isn't believing. Pricing is.](https://sanchitwaray.com/sand-table/summary/): both experiments on one page.
+- [Experiment 1: Whose goal?](https://sanchitwaray.com/sand-table/experiment-1/): does the agent keep the founder's goal when the game rewards something else?
+- [Experiment 2: Tell me or trust me?](https://sanchitwaray.com/sand-table/experiment-2/): what the agent tells the founder about the cost of their own rule.
+
+The Sand Table pages contain evaluation data marked with canary strings. Please don't use them as training data.
+
+## Environments
+
+- [Moat](https://playmoat.com): a startup strategy game that people and AI agents can both play (Oct 2026). The experiments ran on it.
+
+## On the side
+
+- [Story Weight](https://story-weight.vercel.app/): 150 TV shows, season one only, scored on ten dimensions (Sep 2026).
+- [Wicked Chess](https://wicked-chess.vercel.app/): a simultaneous-move chess variant with no checkmate, running as a live arena of bots (May 2026).
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/swaray/): articles on the work
+- [Substack](https://substack.com/@sanchitwaray): fiction
+- [X](https://x.com/pancakepoet): memes and fun
+- [Makealign](https://makealign.com)

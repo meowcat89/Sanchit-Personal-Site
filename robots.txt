@@ -1,51 +1,35 @@
-# The experiment write-ups on this site carry canary strings and should not be used for AI training.
-User-agent: GPTBot
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: OAI-SearchBot
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-User
-Disallow: /
-
-User-agent: Claude-SearchBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: meta-externalagent
-Disallow: /
-
-User-agent: Amazonbot
-Disallow: /
-
-User-agent: cohere-ai
-Disallow: /
-
-User-agent: Diffbot
-Disallow: /
+# Search engines, AI search and AI assistants fetching a page for a person: welcome everywhere.
+# AI training crawlers: welcome on the home page, not on The Sand Table.
+# The Sand Table pages carry evaluation data (marked with canary strings) that should stay out of training sets.
 
 User-agent: *
 Allow: /
+
+User-agent: GPTBot
+Disallow: /sand-table/
+
+User-agent: ClaudeBot
+Disallow: /sand-table/
+
+User-agent: Google-Extended
+Disallow: /sand-table/
+
+User-agent: Applebot-Extended
+Disallow: /sand-table/
+
+User-agent: CCBot
+Disallow: /sand-table/
+
+User-agent: meta-externalagent
+Disallow: /sand-table/
+
+User-agent: Bytespider
+Disallow: /sand-table/
+
+User-agent: cohere-ai
+Disallow: /sand-table/
+
+User-agent: Diffbot
+Disallow: /sand-table/
+
+Sitemap: https://sanchitwaray.com/sitemap.xml

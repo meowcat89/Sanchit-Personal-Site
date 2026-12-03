@@ -22,12 +22,12 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:22px;font:500 16px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:22px;font:500 16px/1.4 "Alegreya Sans",system-ui,sans-serif}
 .top nav{display:flex;gap:20px;flex-wrap:wrap}
 .top nav a{color:var(--ink)}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
-.home{text-decoration:none;font-weight:700;font-size:18px}
-.subnav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);font:500 15px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+.home{text-decoration:none;font:700 20px/1.2 Alegreya,Georgia,serif}
+.subnav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif}
 .subnav a{text-decoration:none;color:var(--mute)}
 .subnav a:hover{color:var(--ink)}
 .subnav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px}
@@ -72,8 +72,8 @@ tbody tr:hover td{background:var(--tint)}
 .key span{display:inline-flex;align-items:center;gap:7px}
 .pager{max-width:780px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 32px}
 .pager a{display:block;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none;font:500 19px/1.3 Alegreya,Georgia,serif}
-.pager a span{display:block;font:400 14px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:var(--mute);margin-bottom:2px}
-footer{border-top:1px solid var(--rule);padding-block:24px 40px;font:400 15px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--mute)}
+.pager a span{display:block;font:400 14px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin-bottom:2px}
+footer{border-top:1px solid var(--rule);padding-block:24px 40px;font:400 15px/1.6 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
 footer .wrap{display:grid;gap:12px}
 footer .links{display:flex;gap:8px 24px;flex-wrap:wrap}
 .canary{font-size:13px;overflow-wrap:anywhere}
@@ -93,3 +93,5 @@ table{font-size:14px}
 .stack td:empty{display:none}
 .stack td:first-child{display:block;font-weight:500;color:var(--ink)}
 .stack td:first-child::before{content:none}}
+
+.home{display:inline-flex;align-items:center;gap:10px}.mark{display:inline-flex;gap:3px;flex:none}.mark i{display:block;width:7px;height:12px;background:var(--ink)}.mark i+i{background:var(--blue)}
