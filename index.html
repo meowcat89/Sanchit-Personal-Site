@@ -87,7 +87,8 @@ h2:not(:first-child){margin-top:40px}
 <h1><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1>
 <p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
 <p class="bio">For 12+ years across India, the US and Canada, I've been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). I got my start in a wet lab.</p>
-<p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).<br>I live in Toronto, Canada.</p>
+<p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).</p>
+<p class="bio">I live in Toronto, Canada.</p>
 <div class="contact">
 <a class="email" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a>
 <dl class="socials">
@@ -139,7 +140,12 @@ h2:not(:first-child){margin-top:40px}
 
 </main>
 </div>
-<footer class="foot"><span>Last updated 2 December 2026</span></footer>
+<footer class="foot"><span id="updated">Last updated 3 December 2026</span></footer>
+<script>
+// Show the date GitHub Pages last deployed the site (from the page's Last-Modified header).
+(function(){var d=new Date(document.lastModified),el=document.getElementById('updated');if(!el||isNaN(d))return;
+el.textContent='Last updated '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Toronto'});})();
+</script>
 <script>
 {
 const t=document.querySelector('.term'),b=t&&t.querySelector('.term-btn');
