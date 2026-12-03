@@ -1,8 +1,8 @@
 # Sanchit Waray
 
-> Sanchit Waray studies the gap between what someone wants and what their agent does, increasingly when the agent is an AI. He is based in Toronto, Canada. Contact: sw@sanchitwaray.com
+> Sanchit Waray studies the principal-agent problem: what slips through the gap when someone hands a job to someone else. Increasingly, the agent is an AI. He lives in Toronto, Canada. Contact: sw@sanchitwaray.com
 
-Trained in engineering and public policy. In 12+ years across India, the US and Canada, he has been the agent (consulting and running programs for 200+ founders), the principal's eyes (data and policy research) and the go-between (matching founders with investors). Now building Makealign (for founders raising capital) and Moat (a playground for humans and AI agents).
+For 12+ years across India, the US and Canada he has been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). He got his start in a wet lab. Now building Makealign (founders raising capital) and Moat (a playground for people and AI agents).
 
 ## Experiments
 

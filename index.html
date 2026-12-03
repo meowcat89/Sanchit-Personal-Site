@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sanchit Waray">
 <meta property="og:title" content="Sanchit Waray">
-<meta property="og:description" content="I study the gap between what someone wants and what their agent does. Increasingly, the agent is an AI.">
+<meta property="og:description" content="Sanchit Waray studies the principal-agent problem. Increasingly, the agent is an AI.">
 <meta property="og:url" content="https://sanchitwaray.com/">
 <meta property="og:image" content="https://sanchitwaray.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -50,6 +50,12 @@ a:hover{color:var(--blue)}
 h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
 .mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
 .q{margin:18px 0 0;font-size:22px;line-height:1.4;font-weight:500}
+.q{position:relative}
+.term{position:static;display:inline}
+.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
+.term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);box-sizing:border-box;padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.term:hover .term-pop,.term-btn:focus-visible+.term-pop,.term.open .term-pop{opacity:1;visibility:visible;transform:none}
+@media(prefers-reduced-motion:reduce){.term-pop{transition:none}}
 .bio{margin:14px 0 0;color:var(--body);line-height:1.6}
 .contact{margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
 .email{font-size:22px;font-weight:700;overflow-wrap:anywhere}
@@ -79,12 +85,11 @@ h2:not(:first-child){margin-top:40px}
 
 <header class="side">
 <h1><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1>
-<p class="q">I study the gap between what someone wants and what their agent does. Increasingly, the agent is an AI.</p>
-<p class="bio">Trained in engineering and public policy. In 12+ years across India, the US and Canada, I've been the agent, consulting and running programs for 200+ founders. I've been the principal's eyes, in data and policy research. And I've been the go-between, matching founders with investors. It started in a wet lab.</p>
-<p class="bio">Now building <a href="https://makealign.com">Makealign</a> for founders raising capital, and <a href="https://playmoat.com">Moat</a>, a playground for humans and AI agents.</p>
+<p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
+<p class="bio">For 12+ years across India, the US and Canada, I've been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). I got my start in a wet lab.</p>
+<p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).<br>I live in Toronto, Canada.</p>
 <div class="contact">
 <a class="email" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a>
-<p class="where">Toronto, Canada</p>
 <dl class="socials">
 <dt><a href="https://www.linkedin.com/in/swaray/">LinkedIn</a></dt><dd>Articles on the work</dd>
 <dt><a href="https://substack.com/@sanchitwaray">Substack</a></dt><dd>Fiction</dd>
@@ -135,5 +140,16 @@ h2:not(:first-child){margin-top:40px}
 </main>
 </div>
 <footer class="foot"><span>Last updated 2 December 2026</span></footer>
+<script>
+{
+const t=document.querySelector('.term'),b=t&&t.querySelector('.term-btn');
+if(b){
+const set=o=>{t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')};
+b.addEventListener('click',e=>{e.stopPropagation();set(!t.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!t.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+}
+}
+</script>
 </body>
 </html>
