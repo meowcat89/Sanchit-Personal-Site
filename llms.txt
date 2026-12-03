@@ -1,8 +1,8 @@
 # Sanchit Waray
 
-> Sanchit Waray studies the gap between what someone wants and what the agent acting for them does, increasingly when that agent is an AI. He is based in Toronto, Canada. Contact: sw@sanchitwaray.com
+> Sanchit Waray studies the gap between what someone wants and what their agent does, increasingly when the agent is an AI. He is based in Toronto, Canada. Contact: sw@sanchitwaray.com
 
-12+ years in strategy and operations across India, the US and Canada, more than ten of them building startup accelerator programs at TBDC, NSRCEL IIM Bangalore and Columbia Global Centers that helped 200+ founders fundraise, scale and enter new markets. Now building Makealign (access to capital for founders) and Moat (a playground for humans and AI agents).
+Trained in engineering and public policy. In 12+ years across India, the US and Canada, he has been the agent (consulting and running programs for 200+ founders), the principal's eyes (data and policy research) and the go-between (matching founders with investors). Now building Makealign (for founders raising capital) and Moat (a playground for humans and AI agents).
 
 ## Experiments
 
