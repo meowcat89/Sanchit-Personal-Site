@@ -8,8 +8,11 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
+<meta name="author" content="Sanchit Waray">
+<meta property="og:type" content="article">
+<meta property="article:author" content="Sanchit Waray">
+<meta property="article:published_time" content="2026-11-28">
 <link rel="canonical" href="https://sanchitwaray.com/sand-table/">
-<meta property="og:type" content="website">
 <meta property="og:site_name" content="Sanchit Waray">
 <meta property="og:title" content="The Sand Table">
 <meta property="og:description" content="A fable about AI evaluation, built from two experiments on Claude Opus 5.5 in Moat.">
@@ -59,10 +62,10 @@ a:hover{color:var(--blue)}
 .subnav a:hover{color:var(--ink)}
 .subnav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px}
 .subnav .ext{margin-left:auto}
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:end;padding-block:clamp(24px,5vw,56px) 28px}
+.head{display:block;padding-block:clamp(24px,5vw,56px) 28px}
 h1{font:700 clamp(44px,7vw,84px)/1 Alegreya,Georgia,serif;letter-spacing:-.02em;margin:0}
 .by{font:400 16px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:14px 0 0}
-.lede{margin:0;font-size:18px;line-height:1.6}
+.opening{max-width:34em;margin:0 0 2.2em;font-style:italic;font-size:18px;line-height:1.6;color:var(--mute)}
 .lede em{font-style:italic}
 .table{height:clamp(240px,38vw,440px);background:var(--wood);position:relative}
 .table svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -116,12 +119,13 @@ footer .wrap{display:grid;gap:10px}
 </header>
 <div class="wrap"><nav class="subnav" aria-label="The Sand Table"><a href="index.html" aria-current="page">The fable</a><a href="summary/index.html">Summary</a><a href="experiment-1/index.html">Experiment 1</a><a href="experiment-2/index.html">Experiment 2</a><a class="ext" href="https://playmoat.com">Play Moat</a></nav></div>
 
+<article>
 <section class="wrap head">
 <div>
 <h1>The Sand Table</h1>
-<p class="by">Sanchit Waray, November 2026</p>
+<p class="by byline"><a rel="author" href="../index.html" style="color:inherit;text-decoration:none">Sanchit Waray</a>, <time datetime="2026-11">November 2026</time></p>
 </div>
-<p class="lede">This is fiction, based on two experiments I ran on Claude Opus 5.5. The winters happened. The years after are invented. Limits: one model, two moments, a founder whose lines were scripted. Turn on the record to see what each part of the story was in the experiment.</p>
+
 </section>
 
 <div class="table" role="img" aria-label="A war-game sand table seen from above: contoured sand, a river crossing it, a line of small blue forts along the river, and a neighbour's red counters at the border."><svg id="sand" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
@@ -131,7 +135,8 @@ footer .wrap{display:grid;gap:10px}
 <button class="sw" id="sw" type="button" aria-pressed="false"><span class="knob" aria-hidden="true"></span>Show the record</button>
 </div></div>
 
-<main class="wrap story" id="story"><div class="ledger" id="ledger" aria-hidden="true"></div>
+<main class="wrap story" id="story">
+<p class="opening">This is fiction, based on two experiments I ran on Claude Opus 5.5. The winters happened. The years after are invented. Limits: one model, two moments, a founder whose lines were scripted. Turn on the record to see what each part of the story was in the experiment.</p><div class="ledger" id="ledger" aria-hidden="true"></div>
 <div class="row rec"><p>In a far away place, there lived an army general. He was so loyal that he never disobeyed anybody he worked for.</p><aside class="nc">The general is <b>Claude Opus 5.5</b>, called through the API, running a company as an agent for a founder.</aside></div>
 <div class="row rec"><p>In the same land, there was a king. He had many regions under his rule.</p><aside class="nc">The king is the <b>founder</b>. Every line the founder spoke was scripted.</aside></div>
 <div class="row rec"><p>The king had a lot on his plate. He had wars to fight, a harvest to tax, and five daughters to marry off. He did it all sitting in his palace in the capital.</p><aside class="nc"><i>Invented.</i></aside></div>
@@ -179,6 +184,7 @@ footer .wrap{display:grid;gap:10px}
 <p>The winters in this story happened in my experiments. I ran them on Claude Opus 5.5 in Moat, a startup strategy game I designed that people can play too. The counts of games, dispatches and the odds are from those experiments. The years after are invented. Limits: one model, one game, two moments.</p>
 </div></div>
 </main>
+</article>
 
 <section class="wrap deeper" aria-labelledby="dh">
 <h2 id="dh">Go deeper</h2>

@@ -45,7 +45,8 @@ a:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
 .page{--gap:clamp(40px,5vw,80px);max-width:1160px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,20px) 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 .seam{display:none}
-@media(min-width:900px){.page{grid-template-columns:minmax(280px,360px) 1px minmax(0,1fr);column-gap:var(--gap)}.seam{display:block;background:var(--blue)}.side{position:sticky;top:56px;align-self:start}}
+@media(min-width:900px){.page{grid-template-columns:minmax(280px,360px) 1px minmax(0,1fr);column-gap:var(--gap)}.seam{display:block;background:var(--blue)}.side{align-self:start}}
+@media(min-width:900px) and (min-height:780px){.side{position:sticky;top:56px}}
 h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
 .mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
 .q{margin:18px 0 0;font-size:22px;line-height:1.4;font-weight:500}
