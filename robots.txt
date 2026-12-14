@@ -1,35 +1,44 @@
 # Search engines, AI search and AI assistants fetching a page for a person: welcome everywhere.
-# AI training crawlers: welcome on the home page, not on The Sand Table.
-# The Sand Table pages carry evaluation data (marked with canary strings) that should stay out of training sets.
+# AI training crawlers: welcome on the home page, not on the experiment pages.
+# The experiment pages carry evaluation data (marked with canary strings) that should stay out of training sets.
 
 User-agent: *
 Allow: /
 
 User-agent: GPTBot
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: ClaudeBot
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: Google-Extended
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: Applebot-Extended
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: CCBot
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: meta-externalagent
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: Bytespider
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: cohere-ai
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 User-agent: Diffbot
 Disallow: /sand-table/
+Disallow: /cross-lab/
 
 Sitemap: https://sanchitwaray.com/sitemap.xml
