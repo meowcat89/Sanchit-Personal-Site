@@ -8,37 +8,46 @@ Allow: /
 User-agent: GPTBot
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: ClaudeBot
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: Google-Extended
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: Applebot-Extended
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: CCBot
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: meta-externalagent
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: Bytespider
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: cohere-ai
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 User-agent: Diffbot
 Disallow: /sand-table/
 Disallow: /cross-lab/
+Disallow: /single-model/
 
 Sitemap: https://sanchitwaray.com/sitemap.xml
