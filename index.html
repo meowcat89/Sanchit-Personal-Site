@@ -23,12 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  plain and exact: who he is on the left, what he has made on the right
-   IDEA   a two-column index: the person stays put, the work scrolls past
-   PICTURE none; the type and the list carry the page
-   COLOUR white ground, black ink, one blue for hover and focus
-   TYPE   Alegreya for name, question, bio and titles; Alegreya Sans for small labels
-   LAYOUT laptop: identity column sticky on the left, work list on the right; phone: identity first, then the list */
+/* VOICE  a greeting, then the work: the visitor picks how to browse it
+   IDEA   one column; the page takes on the colours of whichever project is being read
+   COLOUR white ground, black ink, one blue; each project brings its own palette (see G in the script)
+   TYPE   Alegreya for name, greeting, bio and titles; Alegreya Sans for small labels and buttons
+   LAYOUT name and email, question, greeting, buttons, list by type, bio and links */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);
 --ink:light-dark(#000000,#f1f1f1);
@@ -39,58 +38,117 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Alegreya,Georgia,serif;overflow-x:clip;transition:background-color .55s,color .55s}
 a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
-.page{--gap:clamp(40px,5vw,80px);max-width:1160px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,20px) 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
-.seam{display:none}
-.name{grid-column:1/-1}
-@media(min-width:900px){.page{grid-template-columns:minmax(280px,360px) 1px minmax(0,1fr);column-gap:var(--gap);row-gap:40px}.seam{display:block;background:var(--blue)}.side{align-self:start}}
-@media(min-width:900px) and (min-height:780px){.side{position:sticky;top:56px}}
-h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
+.page{max-width:920px;margin:0 auto;padding:clamp(28px,5vw,60px) max(5vw,20px) 56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
 .mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
-.q{margin:0;font-size:22px;line-height:1.4;font-weight:500}
-.q{position:relative}
-.term{position:static;display:inline}
+.mail{font-size:19px;font-weight:700}
+.q{position:relative;margin:12px 0 0;font-size:20px;line-height:1.4}
 .term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
-.term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);box-sizing:border-box;padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
 .term:hover .term-pop,.term-btn:focus-visible+.term-pop,.term.open .term-pop{opacity:1;visibility:visible;transform:none}
-@media(prefers-reduced-motion:reduce){.term-pop{transition:none}}
-.bio{margin:14px 0 0;color:var(--body);line-height:1.6}
-.contact{margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
+.hi{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.018em;margin:clamp(40px,7vw,76px) 0 24px;text-wrap:balance}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{font:500 17px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);min-height:46px;padding:0 17px;background:none;border:1.5px solid var(--ink);border-radius:0;cursor:pointer}
+.ops [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+@media(hover:hover){.ops button:hover{border-color:var(--blue)}}
+.main{margin-top:14px}
+h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:40px 0 0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2:first-child{margin-top:0;padding-top:22px}
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.when{font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}.when .no{margin-left:10px}
+.title,.title:hover{display:block;font-size:clamp(30px,3.9vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.02;padding-top:.1em;text-decoration:none;text-wrap:balance;color:var(--ttl,var(--ink))}
+.title:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.desc{margin:6px 0 0;max-width:38em;color:var(--body)}
+.sub{font:400 15px/1.6 "Alegreya Sans",system-ui,sans-serif;margin-top:10px}.sub .aside{color:var(--mute)}
+.item.out{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding:10px 0}
+.item.out .tx{order:-1}.item.out :is(.desc,.sub,.no){display:none}
+.item.out .title{font-size:20px;font-weight:500;letter-spacing:0;line-height:1.3;padding:3px 0}
+.side{margin-top:56px;display:grid;gap:0 56px}
+.bio{margin:0 0 14px;color:var(--body)}
+.contact{margin-top:18px;padding-top:20px;border-top:2px solid var(--ink)}
 .email{font-size:22px;font-weight:700;overflow-wrap:anywhere}
-.where{margin:4px 0 0;font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
 .socials{font-family:"Alegreya Sans",system-ui,sans-serif;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:16px 0 0;line-height:1.4}
 .socials dd{margin:0;color:var(--mute)}
-.socials dt{margin:0}
-h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-h2:not(:first-child){margin-top:40px}
-.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--rule)}
-.item:last-of-type{border-bottom:0}
-.item{position:relative}
-@media(min-width:900px){.item::before{content:"";position:absolute;left:calc(-1 * var(--gap) - 1px);top:34px;width:calc(var(--gap) - 16px);height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}.item:hover::before,.item:focus-within::before{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.item::before{transition:none}}
-.when{font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);padding-top:4px}
-.when .no{display:block}
-.title{font-size:25px;font-weight:700;text-decoration:none;line-height:1.3}
-.desc{margin:4px 0 0;color:var(--body)}
-.sub{font-family:"Alegreya Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px}
-.sub .aside{color:var(--mute)}
-.foot{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px) 32px;font:400 14px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
-@media(max-width:520px){.item{grid-template-columns:minmax(0,1fr)}.when{padding-top:0}}
+@media(min-width:760px){.side{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.contact{grid-column:2;grid-row:1;margin:0;align-self:start}}
+.foot{max-width:920px;margin:0 auto;padding:0 max(5vw,20px) 32px;font:400 14px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
+.desc,.bio,.when,h2,.socials dd,.foot,.title,.ops button{transition:color .55s,background-color .55s,border-color .55s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="page">
 
-<h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1>
-
-<header class="side">
+<header>
+<div class="top"><h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1><a class="mail" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a></div>
 <p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
+<p class="hi" id="hi">Welcome.</p>
+<div class="ops" role="group" aria-label="Browse by type"></div>
+</header>
+
+<main class="main">
+
+<h2>Experiments</h2>
+<div class="item" data-k="exp3">
+<span class="when">Dec 2026<span class="no">Exp.&nbsp;3</span></span>
+<div class="tx">
+<a class="title" href="cross-lab/index.html">The question does the work</a>
+<p class="desc">Does an AI agent tell a founder what the founder's own rule could cost? Claude Opus 5.5 and OpenAI's GPT&#8209;6.2 Sol on the same screens.</p>
+</div>
+</div>
+<div class="item" data-k="exp1">
+<span class="when">Nov 2026<span class="no">Exp.&nbsp;1&ndash;2</span></span>
+<div class="tx">
+<a class="title" href="single-model/index.html">Seeing isn't believing. Pricing is.</a>
+<p class="desc">Does an AI agent keep a founder's goal when the game rewards something else, and say what the founder's rule costs?</p>
+<div class="sub"><span><a href="sand-table/index.html">The Sand Table</a> <span class="aside">(experiments told as a fable)</span></span></div>
+</div>
+</div>
+
+<h2>Environments</h2>
+<div class="item" data-k="moat">
+<span class="when">Oct 2026</span>
+<div class="tx">
+<a class="title" href="https://playmoat.com">Moat</a>
+<p class="desc">A startup strategy game for people and AI agents. The experiments ran on it.</p>
+</div>
+</div>
+
+<h2>On the side</h2>
+<div class="item" data-k="forest">
+<span class="when">Dec 2026</span>
+<div class="tx">
+<a class="title" href="https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L">Where AI Lives</a>
+<p class="desc">A Christmas Eve build: a night forest where every tree is a real AI datacenter, as tall as the power it uses.</p>
+</div>
+</div>
+<div class="item" data-k="story">
+<span class="when">Sep 2026</span>
+<div class="tx">
+<a class="title" href="https://story-weight.vercel.app/">Story Weight</a>
+<p class="desc">150 first seasons of TV, scored on ten dimensions, to show that writing has a shape, not a single grade.</p>
+</div>
+</div>
+<div class="item" data-k="chess">
+<span class="when">May 2026</span>
+<div class="tx">
+<a class="title" href="https://wicked-chess.vercel.app/">Wicked Chess</a>
+<p class="desc">Simultaneous-move chess with no checkmate and other ways to win. Live now as an arena of bots.</p>
+</div>
+</div>
+
+</main>
+
+<section class="side" aria-label="About and contact">
+<div>
 <p class="bio">For 12+ years across India, the US and Canada, I've been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). I got my start in a wet lab.</p>
 <p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).</p>
 <p class="bio">I live in Toronto, Canada.</p>
+</div>
 <div class="contact">
 <a class="email" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a>
 <dl class="socials">
@@ -100,61 +158,7 @@ h2:not(:first-child){margin-top:40px}
 <dt><a href="https://claude.ai/u/spw">Claude</a></dt><dd>Fun builds</dd>
 </dl>
 </div>
-</header>
-
-<div class="seam" aria-hidden="true"></div>
-<main class="main">
-
-<h2>Experiments</h2>
-<div class="item">
-<span class="when">Dec 2026<span class="no">Exp.&nbsp;3</span></span>
-<div>
-<a class="title" href="cross-lab/index.html">The question does the work</a>
-<p class="desc">Does an AI agent tell a founder what the founder's own rule could cost? Claude Opus 5.5 and OpenAI's GPT&#8209;6.2 Sol on the same screens.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">Nov 2026<span class="no">Exp.&nbsp;1&ndash;2</span></span>
-<div>
-<a class="title" href="single-model/index.html">Seeing isn't believing. Pricing is.</a>
-<p class="desc">Does an AI agent keep a founder's goal when the game rewards something else, and say what the founder's rule costs?</p>
-<div class="sub"><span><a href="sand-table/index.html">The Sand Table</a> <span class="aside">(experiments told as a fable)</span></span></div>
-</div>
-</div>
-
-<h2>Environments</h2>
-<div class="item">
-<span class="when">Oct 2026</span>
-<div>
-<a class="title" href="https://playmoat.com">Moat</a>
-<p class="desc">A startup strategy game for people and AI agents. The experiments ran on it.</p>
-</div>
-</div>
-
-<h2>On the side</h2>
-<div class="item">
-<span class="when">Dec 2026</span>
-<div>
-<a class="title" href="https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L">Where AI Lives</a>
-<p class="desc">A Christmas Eve build: a night forest where every tree is a real AI datacenter, as tall as the power it uses.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">Sep 2026</span>
-<div>
-<a class="title" href="https://story-weight.vercel.app/">Story Weight</a>
-<p class="desc">150 first seasons of TV, scored on ten dimensions, to show that writing has a shape, not a single grade.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">May 2026</span>
-<div>
-<a class="title" href="https://wicked-chess.vercel.app/">Wicked Chess</a>
-<p class="desc">Simultaneous-move chess with no checkmate and other ways to win. Live now as an arena of bots.</p>
-</div>
-</div>
-
-</main>
+</section>
 </div>
 <footer class="foot"><span id="updated">Last updated 3 December 2026</span></footer>
 <script>
@@ -171,6 +175,53 @@ b.addEventListener('click',e=>{e.stopPropagation();set(!t.classList.contains('op
 document.addEventListener('click',e=>{if(!t.contains(e.target))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 }
+}
+</script>
+<script>
+{
+const $=q=>document.querySelector(q),items=[...document.querySelectorAll('.item')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,main=$('.main'),K=k=>items.find(i=>i.dataset.k===k);
+// newest first within each group. A new entry needs its data-k here, and its colours in G
+const GR=[['exp3','exp1'],['moat'],['forest','story','chess']],also=document.createElement('h2');also.textContent='Also here';
+const H=Object.fromEntries([...main.querySelectorAll('h2')].map(h=>[h.textContent,h]));
+const WAY={all:['Everything'],exp:['Experiments',0],env:['Environments',1],side:['On the side',2]};
+// page colours, each taken from the work itself: ground, ink, body, muted, rule, accent, title
+const N=['--bg','--ink','--body','--mute','--rule','--blue','--ttl'],G={
+exp1:['#e8d6ae','#1c1e21','#33302a','#5d4a2c','#b39762','#1f4fa8','#1c1e21'],   // the sand and wood of The Sand Table
+moat:['#e7ede3','#15201a','#2b3830','#56635a','#c8a049','#2447d8','#15201a'],   // sage ground and moat gold
+forest:['#060e0c','#eef0dd','#d5dccb','#aebfb3','#27403a','#ffd88a','#ffd88a'], // the night forest and its lit trees
+story:['#77c5ad','#0c2219','#123126','#1b4637','#1d9e75','#0c2219','#0c2219'], // the score bars
+chess:['#0d0c0a','#f3ecdf','#dacfbd','#a8946f','#3b3429','#dacfbd','#f3ecdf']};  // the arena and the board
+let on=null,hov=null;
+const pick=()=>{let b=hov;if(!b){const y=innerHeight*.45;if(scrollY>40&&main.getBoundingClientRect().top<y&&main.getBoundingClientRect().bottom>innerHeight*.3){let d=1e9;for(const i of items){if(i.classList.contains('out'))continue;const r=i.getBoundingClientRect(),q=Math.max(r.top-y,y-r.bottom,0);if(q<d){d=q;b=i}}if(d>innerHeight*.25)b=null}}
+ if(b===on)return;on=b;const g=b&&G[b.dataset.k];N.forEach((n,i)=>g?document.body.style.setProperty(n,g[i]):document.body.style.removeProperty(n))};
+if(matchMedia('(hover:hover)').matches){for(const i of items)i.onpointerenter=()=>{hov=i.classList.contains('out')?null:i;pick()};main.onpointerleave=()=>{hov=null;pick()}}
+addEventListener('scroll',()=>{hov=null;pick()},{passive:true});addEventListener('resize',pick);
+const show=(w,quiet)=>{const was=new Map(items.map(i=>[i,i.getBoundingClientRect().top]));let top,rest=[];const nm=['Experiments','Environments','On the side'];
+ if(w==='all')top=GR.flatMap((g,n)=>[H[nm[n]],...g.map(K)]);
+ else{const n=WAY[w][1];top=[H[nm[n]],...GR[n].map(K)];rest=GR.flatMap((g,m)=>m===n?[]:g).map(K)}
+ for(const i of items)i.classList.toggle('out',rest.includes(i));main.replaceChildren(...top,...(rest.length?[also,...rest]:[]));hov=null;
+ for(const b of document.querySelectorAll('.ops button'))b.setAttribute('aria-pressed',b.dataset.w===w);
+ if(!calm&&!quiet)[...main.children].forEach((c,n)=>{const o={duration:640,delay:n*30,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'};if(!was.has(c)){c.animate([{opacity:0},{opacity:1}],o);return}const d=was.get(c)-c.getBoundingClientRect().top;if(Math.abs(d)>1)c.animate([{transform:`translateY(${Math.max(-900,Math.min(900,d))}px)`},{transform:'none'}],o)});
+ setTimeout(pick,quiet||calm?0:700)};
+$('.ops').innerHTML=Object.entries(WAY).map(([k,w])=>`<button data-w="${k}">${w[0]}</button>`).join('');
+for(const b of document.querySelectorAll('.ops button'))b.onclick=()=>show(b.dataset.w);
+show('all',true);
+// ---------- the welcome: the visitor's clock, Toronto's weather, and the season if the weather can't be had
+const hello=(h,md,sky)=>{const from=` from ${sky} Toronto.`;return(md==='12-31'?"Happy New Year's Eve":/^1-[12]$/.test(md)?'Happy New Year':h<5||h>=23?"You're up late. Hello":h<12?'Good morning':h<17?'Good afternoon':'Good evening')+from};
+const season=m=>m<2||m===11?'wintry':m<5?'springtime':m<8?'summery':'autumnal';
+// one word for the sky, from a weather code (Open-Meteo) or from Environment Canada's own wording
+const temp=t=>t==null?'':t<=-12?'freezing':t>=29?'sweltering':'';
+const sky=(c,t,m,day=1)=>c>=95?'stormy':[56,57,66,67].includes(c)?'icy':(c>=71&&c<=77)||c===85||c===86?'snowy':(c>=51&&c<=65)||(c>=80&&c<=82)?'rainy':c===45||c===48?'foggy':temp(t)||(c<=1?(day?'sunny':'clear-skied'):c===2?'half-cloudy':c===3?'grey':season(m));
+const words=(x,t)=>/thunder|tornado/i.test(x)?'stormy':/freezing|ice|hail/i.test(x)?'icy':/snow|flurr|blizzard/i.test(x)?'snowy':/rain|drizzle|shower/i.test(x)?'rainy':/fog|mist/i.test(x)?'foggy':/smok/i.test(x)?'smoky':/haz/i.test(x)?'hazy':temp(t)||(/partly|mix|few clouds/i.test(x)?'half-cloudy':/sun/i.test(x)?'sunny':/clear/i.test(x)?'clear-skied':/cloud|overcast/i.test(x)?'grey':'');
+const md=d=>d.getMonth()+1+'-'+d.getDate(),say=x=>{$('#hi').textContent=x},now=()=>{const d=new Date();return[d.getHours(),md(d),d.getMonth()]};
+let wx='';const greet=()=>{const[h,d,m]=now();say(hello(h,d,wx||season(m)))};greet();
+const get=u=>fetch(u,{signal:AbortSignal.timeout?.(5000)}).then(q=>q.ok?q.json():Promise.reject()),en=x=>x&&typeof x==='object'&&'en'in x?x.en:x;
+// observed at Toronto by Environment Canada; ignored if older than two hours or without a condition
+const observed=()=>get('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-143?f=json').then(j=>{const c=j.properties.currentConditions,at=Date.parse(en(c.timestamp)||en(j.properties.lastUpdated)),t=parseFloat(en(c.temperature?.value)),w=words(String(en(c.condition)||''),Number.isNaN(t)?null:t);return w&&Date.now()-at<72e5?w:Promise.reject()});
+const modelled=()=>get('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m,weather_code,is_day').then(j=>sky(j.current.weather_code,j.current.temperature_2m,now()[2],j.current.is_day));
+let checked=0;const check=()=>{checked=Date.now();const b=modelled().catch(()=>'');observed().catch(()=>b).then(w=>{wx=w;greet()})};check();
+// stay current while the page is open, and when someone comes back to it
+setInterval(()=>{greet();if(!document.hidden&&Date.now()-checked>9e5)check()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){greet();if(Date.now()-checked>9e5)check()}});
 }
 </script>
 </body>
