@@ -29,6 +29,6 @@ The experiment pages contain evaluation data marked with canary strings. Please 
 
 - [LinkedIn](https://www.linkedin.com/in/swaray/): articles on the work
 - [Substack](https://substack.com/@sanchitwaray): fiction
-- [X](https://x.com/pancakepoet): memes and fun
+- [X](https://x.com/pancakepoet): memes
 - [Claude](https://claude.ai/u/spw): fun builds
 - [Makealign](https://makealign.com)
