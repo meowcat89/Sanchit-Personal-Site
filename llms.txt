@@ -21,6 +21,7 @@ The experiment pages contain evaluation data marked with canary strings. Please 
 
 ## On the side
 
+- [Where AI Lives](https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L): a Christmas Eve build, a night forest where every tree is a real AI datacenter, as tall as the power it uses (Dec 2026).
 - [Story Weight](https://story-weight.vercel.app/): 150 TV shows, season one only, scored on ten dimensions (Sep 2026).
 - [Wicked Chess](https://wicked-chess.vercel.app/): a simultaneous-move chess variant with no checkmate, running as a live arena of bots (May 2026).
 
