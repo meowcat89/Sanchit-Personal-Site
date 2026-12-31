@@ -194,8 +194,9 @@ const hello=(h,md,sky)=>{const from=` from ${sky} Toronto.`;return(md==='12-31'?
 const season=m=>m<2||m===11?'wintry':m<5?'springtime':m<8?'summery':'autumnal';
 // one word for the sky, from a weather code (Open-Meteo) or from Environment Canada's own wording
 const temp=t=>t==null?'':t<=-12?'freezing':t>=29?'sweltering':'';
-const sky=(c,t,m,day=1)=>c>=95?'stormy':[56,57,66,67].includes(c)?'icy':(c>=71&&c<=77)||c===85||c===86?'snowy':(c>=51&&c<=65)||(c>=80&&c<=82)?'rainy':c===45||c===48?'foggy':temp(t)||(c<=1?(day?'sunny':'clear-skied'):c===2?'half-cloudy':c===3?'grey':season(m));
-const words=(x,t)=>/thunder|tornado/i.test(x)?'stormy':/freezing|ice|hail/i.test(x)?'icy':/snow|flurr|blizzard/i.test(x)?'snowy':/rain|drizzle|shower/i.test(x)?'rainy':/fog|mist/i.test(x)?'foggy':/smok/i.test(x)?'smoky':/haz/i.test(x)?'hazy':temp(t)||(/partly|mix|few clouds/i.test(x)?'half-cloudy':/sun/i.test(x)?'sunny':/clear/i.test(x)?'clear-skied':/cloud|overcast/i.test(x)?'grey':'');
+const clear=t=>t!=null&&t<0?'clear, cold':'clear';
+const sky=(c,t,m,day=1)=>c>=95?'stormy':[56,57,66,67].includes(c)?'icy':(c>=71&&c<=77)||c===85||c===86?'snowy':(c>=51&&c<=65)||(c>=80&&c<=82)?'rainy':c===45||c===48?'foggy':temp(t)||(c<=1?(day?'sunny':clear(t)):c===2?'partly cloudy':c===3?'grey':season(m));
+const words=(x,t)=>/thunder|tornado/i.test(x)?'stormy':/freezing|ice|hail/i.test(x)?'icy':/snow|flurr|blizzard/i.test(x)?'snowy':/rain|drizzle|shower/i.test(x)?'rainy':/fog|mist/i.test(x)?'foggy':/smok/i.test(x)?'smoky':/haz/i.test(x)?'hazy':temp(t)||(/partly|mix|few clouds/i.test(x)?'partly cloudy':/sun/i.test(x)?'sunny':/clear/i.test(x)?clear(t):/cloud|overcast/i.test(x)?'grey':'');
 const md=d=>d.getMonth()+1+'-'+d.getDate(),say=x=>{$('#hi').textContent=x},now=()=>{const d=new Date();return[d.getHours(),md(d),d.getMonth()]};
 let wx='';const greet=()=>{const[h,d,m]=now();say(hello(h,d,wx||season(m)))};greet();
 const get=u=>fetch(u,{signal:AbortSignal.timeout?.(5000)}).then(q=>q.ok?q.json():Promise.reject()),en=x=>x&&typeof x==='object'&&'en'in x?x.en:x;
