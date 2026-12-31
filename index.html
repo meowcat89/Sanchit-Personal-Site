@@ -55,6 +55,7 @@ h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:
 .ops{display:flex;flex-wrap:wrap;gap:8px}
 .ops button{font:500 17px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);min-height:46px;padding:0 17px;background:none;border:1.5px solid var(--ink);border-radius:0;cursor:pointer}
 .ops [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.ops [aria-pressed=true]::after{content:"\00d7";content:"\00d7" / "";margin-left:9px;font-size:19px;line-height:0}
 @media(hover:hover){.ops button:hover{border-color:var(--blue)}}
 .main{margin-top:14px}
 h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:40px 0 0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
@@ -183,7 +184,8 @@ const $=q=>document.querySelector(q),items=[...document.querySelectorAll('.item'
 // newest first within each group. A new entry needs its data-k here, and its colours in G
 const GR=[['exp3','exp1'],['moat'],['forest','story','chess']],also=document.createElement('h2');also.textContent='Also here';
 const H=Object.fromEntries([...main.querySelectorAll('h2')].map(h=>[h.textContent,h]));
-const WAY={all:['Everything'],exp:['Experiments',0],env:['Environments',1],side:['On the side',2]};
+// no button pressed shows everything; pressing the active one again goes back to that
+const WAY={exp:['Experiments',0],env:['Environments',1],side:['On the side',2]};
 // page colours, each taken from the work itself: ground, ink, body, muted, rule, accent, title
 const N=['--bg','--ink','--body','--mute','--rule','--blue','--ttl'],G={
 exp1:['#e8d6ae','#1c1e21','#33302a','#5d4a2c','#b39762','#1f4fa8','#1c1e21'],   // the sand and wood of The Sand Table
@@ -204,7 +206,7 @@ const show=(w,quiet)=>{const was=new Map(items.map(i=>[i,i.getBoundingClientRect
  if(!calm&&!quiet)[...main.children].forEach((c,n)=>{const o={duration:640,delay:n*30,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'};if(!was.has(c)){c.animate([{opacity:0},{opacity:1}],o);return}const d=was.get(c)-c.getBoundingClientRect().top;if(Math.abs(d)>1)c.animate([{transform:`translateY(${Math.max(-900,Math.min(900,d))}px)`},{transform:'none'}],o)});
  setTimeout(pick,quiet||calm?0:700)};
 $('.ops').innerHTML=Object.entries(WAY).map(([k,w])=>`<button data-w="${k}">${w[0]}</button>`).join('');
-for(const b of document.querySelectorAll('.ops button'))b.onclick=()=>show(b.dataset.w);
+for(const b of document.querySelectorAll('.ops button'))b.onclick=()=>show(b.getAttribute('aria-pressed')==='true'?'all':b.dataset.w);
 show('all',true);
 // ---------- the welcome: the visitor's clock, Toronto's weather, and the season if the weather can't be had
 const hello=(h,md,sky)=>{const from=` from ${sky} Toronto.`;return(md==='12-31'?"Happy New Year's Eve":/^1-[12]$/.test(md)?'Happy New Year':h<5||h>=23?"You're up late. Hello":h<12?'Good morning':h<17?'Good afternoon':'Good evening')+from};
