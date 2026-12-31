@@ -27,7 +27,7 @@
    IDEA   one column; the page takes on the colours of whichever project is being read
    COLOUR white ground, black ink, one blue; each project brings its own palette (see G in the script)
    TYPE   Alegreya for name, greeting, bio and titles; Alegreya Sans for small labels and buttons
-   LAYOUT name and email, question, greeting, buttons, list by type, bio and links */
+   LAYOUT name, question, links to bio and contact, greeting, buttons, list by type, bio and links */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);
 --ink:light-dark(#000000,#f1f1f1);
@@ -46,7 +46,6 @@ a:hover{color:var(--blue)}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
 h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
 .mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
-.mail{font-size:19px;font-weight:700}
 .q{position:relative;margin:12px 0 0;font-size:20px;line-height:1.4}
 .more{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 0;font-size:18px;line-height:1.4}.more a{padding:6px 0}
 .term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
@@ -87,7 +86,7 @@ html{scroll-behavior:smooth}
 <div class="page">
 
 <header>
-<div class="top"><h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1><a class="mail" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a></div>
+<div class="top"><h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1></div>
 <p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
 <p class="more"><a href="#bio">See full bio</a><a href="#connect">Connect with me</a></p>
 <p class="hi" id="hi">Welcome.</p>
