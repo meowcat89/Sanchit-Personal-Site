@@ -53,7 +53,7 @@ h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:
 .term:hover .term-pop,.term-btn:focus-visible+.term-pop,.term.open .term-pop{opacity:1;visibility:visible;transform:none}
 .hi{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.018em;margin:clamp(40px,7vw,76px) 0 clamp(28px,4vw,44px);text-wrap:balance}
 .main{margin-top:14px}
-h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:0;padding:14px 0 12px;border-bottom:2px solid var(--ink)}
 .grp+.grp{margin-top:36px}.item:last-child{border-bottom:0}
 .item{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
 .when{font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}.when .no{margin-left:10px}
@@ -71,8 +71,6 @@ html{scroll-behavior:smooth}
 @media(min-width:760px){.side{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.contact{grid-column:2;grid-row:1;margin:0;align-self:start}}
 .foot{max-width:920px;margin:0 auto;padding:0 max(5vw,20px) 32px;font:400 14px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
 .desc,.bio,.when,h2,.socials dd,.foot,.title{transition:color .55s,background-color .55s,border-color .55s}
-/* group headings stay at the top of the screen while their projects scroll past */
-h2{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 /* two colours: white, and the agent's blue for the piece of work being read */
 .item{transition:background-color .3s,box-shadow .3s;box-shadow:0 0 0 100vmax transparent;clip-path:inset(0 -100vmax)}
 .lit{--bg:#1f2bd6;--ink:#fff;--body:#eceeff;--mute:#cdd2ff;--rule:#1f2bd6;--blue:#fff}
