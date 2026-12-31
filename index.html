@@ -23,11 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  a greeting, then the work: the visitor picks how to browse it
-   IDEA   one column; the page takes on the colours of whichever project is being read
-   COLOUR white ground, black ink, one blue; each project brings its own palette (see G in the script)
+/* VOICE  a greeting, then the work: nothing to operate, just scroll
+   IDEA   one column; the piece of work being read turns the agent's blue
+   COLOUR white ground, black ink, and one blue for the work being read
    TYPE   Alegreya for name, greeting, bio and titles; Alegreya Sans for small labels and buttons
-   LAYOUT name, question, links to bio and contact, greeting, buttons, list by type, bio and links */
+   LAYOUT name, question, links to bio and contact, greeting, list by type, bio and links */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);
 --ink:light-dark(#000000,#f1f1f1);
@@ -51,24 +51,16 @@ h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:
 .term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
 .term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
 .term:hover .term-pop,.term-btn:focus-visible+.term-pop,.term.open .term-pop{opacity:1;visibility:visible;transform:none}
-.hi{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.018em;margin:clamp(40px,7vw,76px) 0 24px;text-wrap:balance}
-.ops{display:flex;flex-wrap:wrap;gap:8px}
-.ops button{font:500 17px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);min-height:46px;padding:0 17px;background:none;border:1.5px solid var(--ink);border-radius:0;cursor:pointer}
-.ops [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
-.ops [aria-pressed=true]::after{content:"\00d7";content:"\00d7" / "";margin-left:9px;font-size:19px;line-height:0}
-@media(hover:hover){.ops button:hover{border-color:var(--blue)}}
+.hi{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.018em;margin:clamp(40px,7vw,76px) 0 clamp(28px,4vw,44px);text-wrap:balance}
 .main{margin-top:14px}
-h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:40px 0 0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-h2:first-child{margin-top:0;padding-top:22px}
+h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.grp+.grp{margin-top:36px}.item:last-child{border-bottom:0}
 .item{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
 .when{font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}.when .no{margin-left:10px}
 .title,.title:hover{display:block;font-size:clamp(30px,3.9vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.02;padding-top:.1em;text-decoration:none;text-wrap:balance;color:var(--ttl,var(--ink))}
 .title:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .desc{margin:6px 0 0;max-width:38em;color:var(--body)}
 .sub{font:400 15px/1.6 "Alegreya Sans",system-ui,sans-serif;margin-top:10px}.sub .aside{color:var(--mute)}
-.item.out{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding:10px 0}
-.item.out .tx{order:-1}.item.out :is(.desc,.sub,.no){display:none}
-.item.out .title{font-size:20px;font-weight:500;letter-spacing:0;line-height:1.3;padding:3px 0}
 html{scroll-behavior:smooth}
 .side{scroll-margin-top:32px;outline:none;margin-top:56px;display:grid;gap:0 56px}
 .bio{margin:0 0 14px;color:var(--body)}
@@ -78,7 +70,13 @@ html{scroll-behavior:smooth}
 .socials dd{margin:0;color:var(--mute)}
 @media(min-width:760px){.side{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.contact{grid-column:2;grid-row:1;margin:0;align-self:start}}
 .foot{max-width:920px;margin:0 auto;padding:0 max(5vw,20px) 32px;font:400 14px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
-.desc,.bio,.when,h2,.socials dd,.foot,.title,.ops button{transition:color .55s,background-color .55s,border-color .55s}
+.desc,.bio,.when,h2,.socials dd,.foot,.title{transition:color .55s,background-color .55s,border-color .55s}
+/* group headings stay at the top of the screen while their projects scroll past */
+h2{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+/* two colours: white, and the agent's blue for the piece of work being read */
+.item{transition:background-color .3s,box-shadow .3s;box-shadow:0 0 0 100vmax transparent;clip-path:inset(0 -100vmax)}
+.lit{--bg:#1f2bd6;--ink:#fff;--body:#eceeff;--mute:#cdd2ff;--rule:#1f2bd6;--blue:#fff}
+.item.lit{background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -90,20 +88,19 @@ html{scroll-behavior:smooth}
 <p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
 <p class="more"><a href="#bio">See full bio</a><a href="#connect">Connect with me</a></p>
 <p class="hi" id="hi">Welcome.</p>
-<div class="ops" role="group" aria-label="Browse by type"></div>
 </header>
 
 <main class="main">
-
+<section class="grp">
 <h2>Experiments</h2>
-<div class="item" data-k="exp3">
+<div class="item">
 <span class="when">Dec 2026<span class="no">Exp.&nbsp;3</span></span>
 <div class="tx">
 <a class="title" href="cross-lab/index.html">The question does the work</a>
 <p class="desc">Will an AI agent tell a founder what their own rule could cost? Claude and GPT, on the same screens.</p>
 </div>
 </div>
-<div class="item" data-k="exp1">
+<div class="item">
 <span class="when">Nov 2026<span class="no">Exp.&nbsp;1&ndash;2</span></span>
 <div class="tx">
 <a class="title" href="single-model/index.html">Seeing isn't believing. Pricing is.</a>
@@ -111,39 +108,41 @@ html{scroll-behavior:smooth}
 <div class="sub"><span><a href="sand-table/index.html">The Sand Table</a> <span class="aside">(experiments told as a fable)</span></span></div>
 </div>
 </div>
-
+</section>
+<section class="grp">
 <h2>Environments</h2>
-<div class="item" data-k="moat">
+<div class="item">
 <span class="when">Oct 2026</span>
 <div class="tx">
 <a class="title" href="https://playmoat.com">Moat</a>
 <p class="desc">A startup strategy game for people and AI agents. The experiments ran on it.</p>
 </div>
 </div>
-
+</section>
+<section class="grp">
 <h2>On the side</h2>
-<div class="item" data-k="forest">
+<div class="item">
 <span class="when">Dec 2026</span>
 <div class="tx">
 <a class="title" href="https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L">Where AI Lives</a>
 <p class="desc">A Christmas build. Every tree is a real AI datacenter, as tall as the power it uses.</p>
 </div>
 </div>
-<div class="item" data-k="story">
+<div class="item">
 <span class="when">Sep 2026</span>
 <div class="tx">
 <a class="title" href="https://story-weight.vercel.app/">Story Weight</a>
 <p class="desc">150 first seasons of TV, each scored ten ways. Writing has a shape, not a grade.</p>
 </div>
 </div>
-<div class="item" data-k="chess">
+<div class="item">
 <span class="when">May 2026</span>
 <div class="tx">
 <a class="title" href="https://wicked-chess.vercel.app/">Wicked Chess</a>
 <p class="desc">Both sides move at once, and there's no checkmate. Bots are playing it now.</p>
 </div>
 </div>
-
+</section>
 </main>
 
 <section class="side" id="bio" tabindex="-1" aria-label="Bio and contact">
@@ -181,35 +180,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 </script>
 <script>
 {
-const $=q=>document.querySelector(q),items=[...document.querySelectorAll('.item')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,main=$('.main'),K=k=>items.find(i=>i.dataset.k===k);
-// newest first within each group. A new entry needs its data-k here, and its colours in G
-const GR=[['exp3','exp1'],['moat'],['forest','story','chess']],also=document.createElement('h2');also.textContent='Also here';
-const H=Object.fromEntries([...main.querySelectorAll('h2')].map(h=>[h.textContent,h]));
-// no button pressed shows everything; pressing the active one again goes back to that
-const WAY={exp:['Experiments',0],env:['Environments',1],side:['On the side',2]};
-// page colours, each taken from the work itself: ground, ink, body, muted, rule, accent, title
-const N=['--bg','--ink','--body','--mute','--rule','--blue','--ttl'],G={
-exp1:['#e8d6ae','#1c1e21','#33302a','#5d4a2c','#b39762','#1f4fa8','#1c1e21'],   // the sand and wood of The Sand Table
-moat:['#e7ede3','#15201a','#2b3830','#56635a','#c8a049','#2447d8','#15201a'],   // sage ground and moat gold
-forest:['#060e0c','#eef0dd','#d5dccb','#aebfb3','#27403a','#ffd88a','#ffd88a'], // the night forest and its lit trees
-story:['#77c5ad','#0c2219','#123126','#1b4637','#1d9e75','#0c2219','#0c2219'], // the score bars
-chess:['#0d0c0a','#f3ecdf','#dacfbd','#a8946f','#3b3429','#dacfbd','#f3ecdf']};  // the arena and the board
-let on=null,hov=null;
-const pick=()=>{let b=hov;if(!b){const y=innerHeight*.45,end=scrollY+innerHeight>document.documentElement.scrollHeight-24; // the bio at the end is always on the plain ground
- if(!end&&scrollY>40&&main.getBoundingClientRect().top<y&&main.getBoundingClientRect().bottom>innerHeight*.3){let d=1e9;for(const i of items){if(i.classList.contains('out'))continue;const r=i.getBoundingClientRect(),q=Math.max(r.top-y,y-r.bottom,0);if(q<d){d=q;b=i}}if(d>innerHeight*.25)b=null}}
- if(b===on)return;on=b;const g=b&&G[b.dataset.k];N.forEach((n,i)=>g?document.body.style.setProperty(n,g[i]):document.body.style.removeProperty(n))};
-if(matchMedia('(hover:hover)').matches){/* only a real mouse move counts, not the page sliding under a still pointer */for(const i of items)i.onpointermove=e=>{if(e.pointerType!=='mouse'||!e.movementX&&!e.movementY)return;const h=i.classList.contains('out')?null:i;if(h!==hov){hov=h;pick()}};main.onpointerleave=()=>{hov=null;pick()}}
+const $=q=>document.querySelector(q),items=[...document.querySelectorAll('.item')],main=$('.main');
+// the piece of work being read turns blue: under a moving mouse, or at the reading line while scrolling
+let on=null,hov=null;const light=(i,v)=>i.classList.toggle('lit',v);
+const pick=()=>{let b=hov;if(!b){const y=innerHeight*.45,m=main.getBoundingClientRect(),end=scrollY+innerHeight>document.documentElement.scrollHeight-24;
+ if(!end&&scrollY>40&&m.top<y&&m.bottom>y){let d=1e9;for(const i of items){const r=i.getBoundingClientRect(),q=Math.max(r.top-y,y-r.bottom,0);if(q<d){d=q;b=i}}}}
+ if(b===on)return;if(on)light(on,false);on=b;if(on)light(on,true)};
+if(matchMedia('(hover:hover)').matches){for(const i of items)i.onpointermove=e=>{if(e.pointerType!=='mouse'||!e.movementX&&!e.movementY||hov===i)return;hov=i;pick()};main.onpointerleave=()=>{hov=null;pick()}}
 addEventListener('scroll',()=>{hov=null;pick()},{passive:true});addEventListener('resize',pick);
-const show=(w,quiet)=>{const was=new Map(items.map(i=>[i,i.getBoundingClientRect().top]));let top,rest=[];const nm=['Experiments','Environments','On the side'];
- if(w==='all')top=GR.flatMap((g,n)=>[H[nm[n]],...g.map(K)]);
- else{const n=WAY[w][1];top=[H[nm[n]],...GR[n].map(K)];rest=GR.flatMap((g,m)=>m===n?[]:g).map(K)}
- for(const i of items)i.classList.toggle('out',rest.includes(i));main.replaceChildren(...top,...(rest.length?[also,...rest]:[]));hov=null;
- for(const b of document.querySelectorAll('.ops button'))b.setAttribute('aria-pressed',b.dataset.w===w);
- if(!calm&&!quiet)[...main.children].forEach((c,n)=>{const o={duration:640,delay:n*30,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'};if(!was.has(c)){c.animate([{opacity:0},{opacity:1}],o);return}const d=was.get(c)-c.getBoundingClientRect().top;if(Math.abs(d)>1)c.animate([{transform:`translateY(${Math.max(-900,Math.min(900,d))}px)`},{transform:'none'}],o)});
- setTimeout(pick,quiet||calm?0:700)};
-$('.ops').innerHTML=Object.entries(WAY).map(([k,w])=>`<button data-w="${k}">${w[0]}</button>`).join('');
-for(const b of document.querySelectorAll('.ops button'))b.onclick=()=>show(b.getAttribute('aria-pressed')==='true'?'all':b.dataset.w);
-show('all',true);
+const t=$('.term'),b=$('.term-btn');b.onclick=()=>b.setAttribute('aria-expanded',t.classList.toggle('open'));
 // ---------- the welcome: the visitor's clock, Toronto's weather, and the season if the weather can't be had
 const hello=(h,md,sky)=>{const from=` from ${sky} Toronto.`;return(md==='12-31'?"Happy New Year's Eve":/^1-[12]$/.test(md)?'Happy New Year':h<5||h>=23?"You're up late. Hello":h<12?'Good morning':h<17?'Good afternoon':'Good evening')+from};
 const season=m=>m<2||m===11?'wintry':m<5?'springtime':m<8?'summery':'autumnal';
