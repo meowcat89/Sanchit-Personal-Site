@@ -48,7 +48,7 @@ h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:
 .mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
 .mail{font-size:19px;font-weight:700}
 .q{position:relative;margin:12px 0 0;font-size:20px;line-height:1.4}
-.more{white-space:nowrap}
+.more{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 0;font-size:18px;line-height:1.4}.more a{padding:6px 0}
 .term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
 .term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
 .term:hover .term-pop,.term-btn:focus-visible+.term-pop,.term.open .term-pop{opacity:1;visibility:visible;transform:none}
@@ -73,7 +73,7 @@ h2:first-child{margin-top:0;padding-top:22px}
 html{scroll-behavior:smooth}
 .side{scroll-margin-top:32px;outline:none;margin-top:56px;display:grid;gap:0 56px}
 .bio{margin:0 0 14px;color:var(--body)}
-.contact{margin-top:18px;padding-top:20px;border-top:2px solid var(--ink)}
+.contact{scroll-margin-top:32px;outline:none;margin-top:18px;padding-top:20px;border-top:2px solid var(--ink)}
 .email{font-size:22px;font-weight:700;overflow-wrap:anywhere}
 .socials{font-family:"Alegreya Sans",system-ui,sans-serif;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:16px 0 0;line-height:1.4}
 .socials dd{margin:0;color:var(--mute)}
@@ -88,7 +88,8 @@ html{scroll-behavior:smooth}
 
 <header>
 <div class="top"><h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1><a class="mail" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a></div>
-<p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI. <a class="more" href="#bio">See full bio</a></p>
+<p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
+<p class="more"><a href="#bio">See full bio</a><a href="#connect">Connect with me</a></p>
 <p class="hi" id="hi">Welcome.</p>
 <div class="ops" role="group" aria-label="Browse by type"></div>
 </header>
@@ -152,7 +153,7 @@ html{scroll-behavior:smooth}
 <p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).</p>
 <p class="bio">I live in Toronto, Canada.</p>
 </div>
-<div class="contact">
+<div class="contact" id="connect" tabindex="-1">
 <a class="email" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a>
 <dl class="socials">
 <dt><a href="https://www.linkedin.com/in/swaray/">LinkedIn</a></dt><dd>Articles on the work</dd>
@@ -199,7 +200,7 @@ let on=null,hov=null;
 const pick=()=>{let b=hov;if(!b){const y=innerHeight*.45,end=scrollY+innerHeight>document.documentElement.scrollHeight-24; // the bio at the end is always on the plain ground
  if(!end&&scrollY>40&&main.getBoundingClientRect().top<y&&main.getBoundingClientRect().bottom>innerHeight*.3){let d=1e9;for(const i of items){if(i.classList.contains('out'))continue;const r=i.getBoundingClientRect(),q=Math.max(r.top-y,y-r.bottom,0);if(q<d){d=q;b=i}}if(d>innerHeight*.25)b=null}}
  if(b===on)return;on=b;const g=b&&G[b.dataset.k];N.forEach((n,i)=>g?document.body.style.setProperty(n,g[i]):document.body.style.removeProperty(n))};
-if(matchMedia('(hover:hover)').matches){for(const i of items)i.onpointerenter=()=>{hov=i.classList.contains('out')?null:i;pick()};main.onpointerleave=()=>{hov=null;pick()}}
+if(matchMedia('(hover:hover)').matches){/* only a real mouse move counts, not the page sliding under a still pointer */for(const i of items)i.onpointermove=e=>{if(e.pointerType!=='mouse'||!e.movementX&&!e.movementY)return;const h=i.classList.contains('out')?null:i;if(h!==hov){hov=h;pick()}};main.onpointerleave=()=>{hov=null;pick()}}
 addEventListener('scroll',()=>{hov=null;pick()},{passive:true});addEventListener('resize',pick);
 const show=(w,quiet)=>{const was=new Map(items.map(i=>[i,i.getBoundingClientRect().top]));let top,rest=[];const nm=['Experiments','Environments','On the side'];
  if(w==='all')top=GR.flatMap((g,n)=>[H[nm[n]],...g.map(K)]);
