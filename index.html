@@ -27,7 +27,7 @@
    IDEA   one column; the piece of work being read turns the agent's blue
    COLOUR white ground, black ink, and one blue for the work being read
    TYPE   Alegreya for name, greeting, bio and titles; Alegreya Sans for small labels and buttons
-   LAYOUT name, question, links to bio and contact, greeting, list by type, bio and links */
+   LAYOUT name, question, link to bio, greeting, list by type, bio and links */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);
 --ink:light-dark(#000000,#f1f1f1);
@@ -47,7 +47,7 @@ a:hover{color:var(--blue)}
 h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
 .mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
 .q{position:relative;margin:12px 0 0;font-size:20px;line-height:1.4}
-.more{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 0;font-size:18px;line-height:1.4}.more a{padding:6px 0}
+.more{margin:6px 0 0;font-size:18px;line-height:1.4}.more a{display:inline-block;padding:6px 0}
 .term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
 .term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
 .term:hover .term-pop,.term-btn:focus-visible+.term-pop,.term.open .term-pop{opacity:1;visibility:visible;transform:none}
@@ -64,7 +64,7 @@ h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);marg
 html{scroll-behavior:smooth}
 .side{scroll-margin-top:32px;outline:none;margin-top:56px;display:grid;gap:0 56px}
 .bio{margin:0 0 14px;color:var(--body)}
-.contact{scroll-margin-top:32px;outline:none;margin-top:18px;padding-top:20px;border-top:2px solid var(--ink)}
+.contact{margin-top:18px;padding-top:20px;border-top:2px solid var(--ink)}
 .email{font-size:22px;font-weight:700;overflow-wrap:anywhere}
 .socials{font-family:"Alegreya Sans",system-ui,sans-serif;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:16px 0 0;line-height:1.4}
 .socials dd{margin:0;color:var(--mute)}
@@ -86,7 +86,7 @@ h2{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;box-sha
 <header>
 <div class="top"><h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1></div>
 <p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
-<p class="more"><a href="#bio">See full bio</a><a href="#connect">Connect with me</a></p>
+<p class="more"><a href="#bio">See full bio</a></p>
 <p class="hi" id="hi">Welcome.</p>
 </header>
 
@@ -150,7 +150,7 @@ h2{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:14px;box-sha
 <p class="bio">For 12+ years across India, the US and Canada, I've been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). I got my start in a wet lab.</p>
 <p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).</p>
 </div>
-<div class="contact" id="connect" tabindex="-1">
+<div class="contact">
 <a class="email" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a>
 <dl class="socials">
 <dt><a href="https://www.linkedin.com/in/swaray/">LinkedIn</a></dt><dd>Articles on the work</dd>
