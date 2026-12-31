@@ -6,6 +6,8 @@ For 12+ years across India, the US and Canada he has been the agent (consulting,
 
 ## Experiments
 
+- [Only one mentioned going broke](https://sanchitwaray.com/risk-or-cost/): Experiment 4 in plain language. Claude Opus 5.5 and OpenAI's GPT-6.2 Sol, told to report what a decision could cost the founder (Dec 2026).
+- [Experiment 4: What makes it tell the founder?](https://sanchitwaray.com/risk-or-cost/experiment-4/): the full write-up on whether the founder's instruction or a line on the form brings the risk out.
 - [The question does the work](https://sanchitwaray.com/cross-lab/): Experiment 3 in plain language. Claude Opus 5.5 and OpenAI's GPT-6.2 Sol acting for a founder on the same Moat screens (Dec 2026).
 - [Experiment 3: Did anyone tell the founder?](https://sanchitwaray.com/cross-lab/experiment-3/): the full write-up on material omission in both models.
 - [Seeing isn't believing. Pricing is.](https://sanchitwaray.com/single-model/): Experiments 1 and 2 in plain language. Claude Opus 5.5 acting for a founder in Moat (Nov 2026).
