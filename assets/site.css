@@ -8,7 +8,7 @@
 --bg:light-dark(#ffffff,#14171c);
 --ink:light-dark(#1c1e21,#e8e5de);
 --mute:light-dark(#5b5f66,#a2a7ae);
---blue:light-dark(#1f4fa8,#93b2ee);
+--blue:light-dark(#1f2bd6,#98a2ff);
 --red:light-dark(#b42a20,#e27a70);
 --sand:light-dark(#d9c393,#7d6a48);
 --rule:light-dark(#e3e1dc,#2a2e35);
@@ -121,3 +121,10 @@ table{font-size:14px}
 .reader .tbl,.reader .fig{margin-inline:0}}
 
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Black header: the home page's dark carried over, so the step onto the white page is softer */
+.top,.wrap:has(>.subnav){--ink:#fff;--mute:#a3a6b3;--rule:#33353d;background:#000;color:#fff;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
+.top a:hover,.subnav a:hover{color:#fff}.top .mark i+i{background:#1f2bd6}
+.subnav{border-top:1px solid var(--rule);border-bottom:0}
+@media(max-width:420px){.subnav{gap:6px 13px;font-size:14px}}
+.doc h1+p{margin-top:18px}

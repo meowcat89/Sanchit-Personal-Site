@@ -10,53 +10,62 @@ Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: ClaudeBot
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: Google-Extended
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: Applebot-Extended
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: CCBot
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: meta-externalagent
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: Bytespider
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: cohere-ai
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 User-agent: Diffbot
 Disallow: /sand-table/
 Disallow: /risk-or-cost/
 Disallow: /cross-lab/
 Disallow: /single-model/
+Disallow: /how-it-works/
 
 Sitemap: https://sanchitwaray.com/sitemap.xml

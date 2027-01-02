@@ -6,6 +6,9 @@ For 12+ years across India, the US and Canada he has been the agent (consulting,
 
 ## Experiments
 
+The home page opens on a slider: how often you check your AI's work, and how many times in 100 it would mention the risk. Checking every time and asking "Anything I should know?", GPT-6.2 Sol mentions it at most 10 times in 100; asking "What's the biggest risk here?", 87. Claude Opus 5.5: 57, then 96.
+
+- [Where your number comes from](https://sanchitwaray.com/how-it-works/): the counts behind the slider and their limits.
 - [Only one mentioned going broke](https://sanchitwaray.com/risk-or-cost/): Experiment 4 in plain language. Claude Opus 5.5 and OpenAI's GPT-6.2 Sol, told to report what a decision could cost the founder (Dec 2026).
 - [Experiment 4: What makes it tell the founder?](https://sanchitwaray.com/risk-or-cost/experiment-4/): the full write-up on whether the founder's instruction or a line on the form brings the risk out.
 - [The question does the work](https://sanchitwaray.com/cross-lab/): Experiment 3 in plain language. Claude Opus 5.5 and OpenAI's GPT-6.2 Sol acting for a founder on the same Moat screens (Dec 2026).
@@ -21,7 +24,7 @@ The experiment pages contain evaluation data marked with canary strings. Please 
 
 - [Moat](https://playmoat.com): a startup strategy game that people and AI agents can both play (Oct 2026). The experiments ran on it.
 
-## On the side
+## Builds
 
 - [The Light Was Always Here](https://sanchitwaray.com/light/): a New Year's Eve build, everything since the Big Bang, in about a minute (Dec 2026).
 - [Where AI Lives](https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L): a Christmas Eve build, a night forest where every tree is a real AI datacenter, as tall as the power it uses (Dec 2026).

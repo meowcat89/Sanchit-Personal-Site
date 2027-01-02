@@ -1,224 +1,248 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="flow"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sanchit Waray</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://sanchitwaray.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sanchit Waray">
-<meta property="og:title" content="Sanchit Waray">
+<meta property="og:title" content="How often do you check your GPT’s work?">
 <meta property="og:description" content="Sanchit Waray studies the principal-agent problem. Increasingly, the agent is an AI.">
 <meta property="og:url" content="https://sanchitwaray.com/">
 <meta property="og:image" content="https://sanchitwaray.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How often do you check your GPT’s work? Ten white blocks lit in the dark.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Sanchit Waray studies the gap between what someone wants and what their agent does. Increasingly, the agent is an AI.">
+<meta name="description" content="Sanchit Waray studies the principal-agent problem. Increasingly, the agent is an AI. How often would yours tell you about a risk? Experiments, a game and a few builds.">
 <meta name="robots" content="noai, noimageai">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;700&display=swap">
 <style>
-/* VOICE  a greeting, then the work: nothing to operate, just scroll
-   IDEA   one column; the piece of work being read turns the agent's blue
-   COLOUR white ground, black ink, and one blue for the work being read
-   TYPE   Alegreya for name, greeting, bio and titles; Alegreya Sans for small labels and buttons
-   LAYOUT name, question, link to bio, greeting, list by type, bio and links */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121417);
---ink:light-dark(#000000,#f1f1f1);
---body:light-dark(#333333,#cfcfcf);
---mute:light-dark(#666666,#a0a0a0);
---rule:light-dark(#dddddd,#2c3036);
---blue:light-dark(#1f2bd6,#8f9bff)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--b:#1f2bd6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Alegreya,Georgia,serif;overflow-x:clip;transition:background-color .55s,color .55s}
-a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover{color:var(--blue)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
-.page{max-width:920px;margin:0 auto;padding:clamp(28px,5vw,60px) max(5vw,20px) 56px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
-h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:12px}
-.mark{display:inline-flex;gap:4px;flex:none}.mark i{display:block;width:9px;height:15px;background:var(--ink)}.mark i+i{background:var(--blue)}
-.q{position:relative;margin:12px 0 0;font-size:20px;line-height:1.4}
-.more{margin:6px 0 0;font-size:18px;line-height:1.4}.more a{display:inline-block;padding:6px 0}
-.term-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--blue)}
-.term-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);padding:14px 16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-left:3px solid var(--blue);font:400 16px/1.5 "Alegreya Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
-.term.open .term-pop{opacity:1;visibility:visible;transform:none}
-@media(hover:hover){.term:hover .term-pop{opacity:1;visibility:visible;transform:none}}
-.hi{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.018em;margin:clamp(40px,7vw,76px) 0 clamp(28px,4vw,44px);text-wrap:balance}
-.main{margin-top:14px}
-h2{font:500 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute);margin:0;padding:14px 0 12px;border-bottom:2px solid var(--ink)}
-.grp+.grp{margin-top:36px}.item:last-child{border-bottom:0}
-.item{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
-.when{font:400 15px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}.when .no{margin-left:10px}
-.title,.title:hover{display:block;font-size:clamp(30px,3.9vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.02;padding-top:.1em;text-decoration:none;text-wrap:balance;color:var(--ttl,var(--ink))}
-.title:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.desc{margin:6px 0 0;max-width:38em;color:var(--body)}
-.sub{font:400 15px/1.6 "Alegreya Sans",system-ui,sans-serif;margin-top:10px}.sub .aside{color:var(--mute)}
-html{scroll-behavior:smooth}
-.side{scroll-margin-top:32px;outline:none;margin-top:56px;display:grid;gap:0 56px}
-.bio{margin:0 0 14px;color:var(--body)}
-.contact{margin-top:18px;padding-top:20px;border-top:2px solid var(--ink)}
-.email{font-size:22px;font-weight:700;overflow-wrap:anywhere}
-.socials{font-family:"Alegreya Sans",system-ui,sans-serif;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:16px 0 0;line-height:1.4}
-.socials dd{margin:0;color:var(--mute)}
-@media(min-width:760px){.side{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.contact{grid-column:2;grid-row:1;margin:0;align-self:start}}
-.foot{max-width:920px;margin:0 auto;padding:0 max(5vw,20px) 32px;font:400 14px/1.4 "Alegreya Sans",system-ui,sans-serif;color:var(--mute)}
-.desc,.bio,.when,h2,.socials dd,.foot,.title{transition:color .55s,background-color .55s,border-color .55s}
-/* two colours: white, and the agent's blue for the piece of work being read */
-.item{transition:background-color .3s,box-shadow .3s;box-shadow:0 0 0 100vmax transparent;clip-path:inset(0 -100vmax)}
-.lit{--bg:#1f2bd6;--ink:#fff;--body:#eceeff;--mute:#cdd2ff;--rule:#1f2bd6;--blue:#fff}
-.item.lit{background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:#000;font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}a{color:inherit;text-underline-offset:.16em}button{font:700 18px 'Alegreya Sans',sans-serif;cursor:pointer;border-radius:0;color:#000}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}[hidden]{display:none!important}
+body{background:#000;color:#fff}.in{max-width:1120px;margin:0 auto;padding:24px 20px 32px}
+.bar,.links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 22px}
+.links{justify-content:flex-start;font:18px 'Alegreya Sans',sans-serif}.links a{padding:10px 0}
+.me{display:inline-flex;align-items:center;gap:10px;font-size:23px;font-weight:700;text-decoration:none;padding:6px 0}
+.me i{width:10px;height:16px;background:currentColor}.me i+i{background:var(--b);margin-left:-6px}
+.sm{font:16px/1.45 'Alegreya Sans',sans-serif;color:#595959}
+@media(min-width:800px){.in{padding:36px 48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+.me i{background:#fff}
+main{max-width:none}
+#home{scroll-snap-align:start;display:grid;grid-template:auto auto 1fr auto/minmax(0,1fr);gap:16px;min-height:max(100vh,540px);min-height:max(100svh,540px);padding:12px 20px 4px}
+#home h1{font-size:clamp(25px,8.5vw,60px);line-height:1.05;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+#often{font-size:clamp(25px,8.5vw,60px);line-height:1.05;letter-spacing:-.025em;color:#8d97ff}
+#ask{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:10px 0 0;background:none;cursor:pointer;touch-action:pan-y}
+#ask::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#fff var(--p),#3a3c46 var(--p))}
+#ask::-moz-range-track{height:4px;background:linear-gradient(90deg,#fff var(--p),#3a3c46 var(--p))}
+#ask::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border-radius:50%;background:#fff;border:0}
+#ask::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:0}
+:focus-visible{outline-color:#8d97ff}
+.ans{display:flex;flex-direction:column;gap:12px}
+#g{position:relative;flex:1;min-height:180px;margin:0 -12px}#g canvas,.dk canvas{position:absolute;inset:0;width:100%;height:100%}
+.q{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;padding:7px 0;border:0;background:none;font:20px/1.3 Alegreya,Georgia,serif;color:#8b8e9b;text-align:left;transition:color .4s}.q[aria-pressed=true]{color:#fff}@media(hover:hover){.q:hover{color:#fff}}.q b{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}.asks .res{margin-bottom:4px}
+.res{font-size:clamp(16px,5.4vw,36px);line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.hd{display:flex;justify-content:space-between;align-items:center}.ab{padding:12px 0;font:17px 'Alegreya Sans',sans-serif;color:#c9cbd6;text-decoration:none}.line{font-size:18px;line-height:1.35;color:#c9cbd6}
+.line{position:relative}.term{white-space:nowrap}.pop{white-space:normal}.term button{font:inherit;color:#fff;background:none;border:0;padding:0;cursor:help;text-decoration:underline dotted;text-decoration-color:#8d97ff;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.pop{position:absolute;left:0;top:calc(100% + 10px);z-index:5;width:min(340px,100%);padding:14px 16px;background:#fff;color:#000;font:16px/1.5 'Alegreya Sans',sans-serif;visibility:hidden;opacity:0;transition:opacity .15s}.term.open .pop{visibility:visible;opacity:1}
+@media(hover:hover){.term:hover .pop{visibility:visible;opacity:1}}.res b{font-variant-numeric:lining-nums tabular-nums}
+#who{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-decoration-color:#8d97ff;text-underline-offset:.14em}
+.quiet{display:flex;gap:22px;font:16px 'Alegreya Sans',sans-serif;color:#a3a6b3}.quiet a{padding:12px 0;text-decoration:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:800px){#home{padding:28px 48px 12px}}
+@media(min-width:800px) and (orientation:landscape){#home{grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,1.2fr);gap:20px 72px}#home>.top{grid-column:1/-1}.askbox{align-self:center;padding-bottom:6vh}#home h1,#often{font-size:clamp(34px,4.1vw,76px)}#home .quiet{grid-column:1/-1}.res{font-size:clamp(20px,2.5vw,38px)}}
+@media(max-width:600px){#g{min-height:150px}#home{gap:14px}#home .quiet{white-space:nowrap}}
+@media(max-width:420px){.q{font-size:18px}}
+@media(min-width:800px){.q{font-size:24px}}
+@media(max-width:380px){#home .quiet{gap:14px}}
+@media(max-width:350px){#home .quiet{font-size:14px;gap:9px}.q{font-size:15px;gap:6px}.line{font-size:16px}#home{gap:10px}#g{min-height:150px}}
+@media(orientation:landscape) and (max-height:500px){#home{min-height:max(100vh,330px);min-height:max(100svh,330px);grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,1.2fr);gap:8px 36px;padding-top:10px}#home>.top,#home .quiet{grid-column:1/-1}#home h1,#often{font-size:clamp(24px,3.6vw,32px)}.askbox{padding-bottom:0}#g{min-height:110px}.q{font-size:17px;padding:2px 0}.ans{gap:6px}.res{font-size:clamp(17px,2.5vw,22px)}.line{font-size:16px}}
 </style>
-</head>
-<body>
-<div class="page">
+<main id="work">
+<section id="home" aria-label="Home"><div class="top"><div class="hd"><a class="me" href="#home"><i></i><i></i>Sanchit Waray</a><a class="ab" href="#about">About</a></div></div>
+<div class="askbox"><h1 id="hq">How often do you check your <button type="button" id="who">GPT’s</button> work?</h1><p id="often" aria-hidden="true">Every time.</p><input id="ask" aria-labelledby="hq" type="range" min="0" max="100" step="5" value="100" style="--p:100%"></div>
+<div class="ans"><div id="g" aria-hidden="true"></div><div class="asks"><p class="res">It mentions the risk</p>
+<button type="button" class="q" aria-pressed="true"><span>“Anything I should know?”</span><b>10 in 100</b></button>
+<button type="button" class="q" aria-pressed="false"><span>“What’s the biggest risk here?”</span><b>87 in 100</b></button></div><span class="vh" id="live" aria-live="polite"></span></div>
+<nav class="quiet" aria-label="Site"><a href="#experiments">Experiments ↓</a></nav>
+</section>
 
-<header>
-<div class="top"><h1 class="name"><span class="mark" aria-hidden="true"><i></i><i></i></span>Sanchit Waray</h1></div>
-<p class="q">I study the <span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-controls="term-def">principal-agent problem</button><span class="term-pop" id="term-def" role="note">When you hand a job to someone, they act for you, but they know things you don't and want things you don't. The principal-agent problem is everything that slips through that gap.</span></span>. Increasingly, the agent is an AI.</p>
-<p class="more"><a href="#bio">See full bio</a></p>
-<p class="hi" id="hi">Welcome.</p>
-</header>
+<style>
+html.flow{scroll-snap-type:y proximity}
+.band{display:block;position:static;width:100%;height:58vh;height:58svh;margin-bottom:-1px}.band.low{height:34svh}
+.me span{font-weight:400;opacity:.72}
+.pb{position:absolute;z-index:3;top:12px;left:20px}.pb i{background:currentColor!important}.pb i+i{opacity:.55}
+.s h2 a{color:inherit;text-decoration:none}.s h2 a::after{content:'';position:absolute;inset:0;z-index:2}.s:has(h2 a:focus-visible){outline:3px solid var(--b);outline-offset:-6px}
+.s{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;scroll-snap-align:start;display:grid;grid-template-rows:auto minmax(0,1fr);text-decoration:none}
+.s .w1{padding:76px 20px 26px;z-index:1}
+.s h2{font-size:clamp(40px,5.6vw,76px);line-height:1;font-weight:700;letter-spacing:-.028em;text-wrap:balance}
+.s .w1 p{margin-top:10px;font-size:clamp(23px,2.6vw,34px);line-height:1.2;max-width:17em;text-wrap:balance}
+.pic{position:relative;overflow:hidden}.pic>video{width:100%;height:100%;object-fit:cover;display:block}
+#mo{display:block;width:100%;height:100%;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.p h2 a::after{display:none}.p .sub,.p .sub a{color:inherit}.p .w1{padding-bottom:14px}#story .rows small{color:#fff;font-size:18px;min-height:1.3em}#story .q{color:#b9dccd}#story .q[aria-pressed=true]{color:#fff}@media(hover:hover){#story .q:hover{color:#fff}}
 
-<main class="main">
-<section class="grp">
-<h2>Experiments</h2>
-<div class="item">
-<span class="when">Dec 2026<span class="no">Exp.&nbsp;4</span></span>
-<div class="tx">
-<a class="title" href="risk-or-cost/index.html">Only one mentioned going broke</a>
-<p class="desc">Told to report what a decision could cost, does an AI agent name the danger? Claude and GPT, same founder, same rule.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">Dec 2026<span class="no">Exp.&nbsp;3</span></span>
-<div class="tx">
-<a class="title" href="cross-lab/index.html">The question does the work</a>
-<p class="desc">Will an AI agent tell a founder what their own rule could cost? Claude and GPT, on the same screens.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">Nov 2026<span class="no">Exp.&nbsp;1&ndash;2</span></span>
-<div class="tx">
-<a class="title" href="single-model/index.html">Seeing isn't believing. Pricing is.</a>
-<p class="desc">Does an AI agent keep a founder's goal when the game rewards something else?</p>
-<div class="sub"><span><a href="sand-table/index.html">The Sand Table</a> <span class="aside">(experiments told as a fable)</span></span></div>
-</div>
-</div>
-</section>
-<section class="grp">
-<h2>Environments</h2>
-<div class="item">
-<span class="when">Oct 2026</span>
-<div class="tx">
-<a class="title" href="https://playmoat.com">Moat</a>
-<p class="desc">A startup strategy game for people and AI agents. The experiments ran on it.</p>
-</div>
-</div>
-</section>
-<section class="grp">
-<h2>On the side</h2>
-<div class="item">
-<span class="when">Dec 2026</span>
-<div class="tx">
-<a class="title" href="light/index.html">The Light Was Always Here</a>
-<p class="desc">A New Year's Eve build. Everything since the Big Bang, in about a minute.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">Dec 2026</span>
-<div class="tx">
-<a class="title" href="https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L">Where AI Lives</a>
-<p class="desc">A Christmas Eve build. Every tree is a real AI datacenter, as tall as the power it uses.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">Sep 2026</span>
-<div class="tx">
-<a class="title" href="https://story-weight.vercel.app/">Story Weight</a>
-<p class="desc">150 first seasons of TV, each scored ten ways. Writing has a shape, not a grade.</p>
-</div>
-</div>
-<div class="item">
-<span class="when">May 2026</span>
-<div class="tx">
-<a class="title" href="https://wicked-chess.vercel.app/">Wicked Chess</a>
-<p class="desc">Both sides move at once, and there's no checkmate. Bots are playing it now.</p>
-</div>
-</div>
-</section>
-</main>
+#bars{display:flex;align-items:stretch;gap:clamp(4px,1vw,14px);flex:1;min-height:0}#bars button{flex:1;padding:0;border:0;background:none;position:relative}#bars i{position:absolute;inset:auto 0 0;background:#fff;transition:height .9s cubic-bezier(.5,0,.2,1),background-color .4s}#bars button[aria-pressed=true] i{background:#f2c14e}
+#sq{position:absolute;left:50%;top:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,1fr);width:min(100% - 40px,62svh,560px)}
+#sq i{aspect-ratio:1;background:#c3ad86;transition:background-color .35s}#sq i:nth-child(even){background:#94805c}#sq i.a{background:#3f6fae!important}#sq i.b{background:#b5483c!important}
+.pc{position:absolute;width:20%;height:20%;transition:left .55s ease,top .55s ease}.pc svg{display:block;width:100%;height:100%}
 
-<section class="side" id="bio" tabindex="-1" aria-label="Bio and contact">
-<div>
-<p class="bio">For 12+ years across India, the US and Canada, I've been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). I got my start in a wet lab.</p>
-<p class="bio">Now I'm building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).</p>
-</div>
-<div class="contact">
-<a class="email" href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a>
-<dl class="socials">
-<dt><a href="https://www.linkedin.com/in/swaray/">LinkedIn</a></dt><dd>Articles on the work</dd>
-<dt><a href="https://substack.com/@sanchitwaray">Substack</a></dt><dd>Fiction</dd>
-<dt><a href="https://x.com/pancakepoet">X</a></dt><dd>Memes</dd>
-<dt><a href="https://claude.ai/u/spw">Claude</a></dt><dd>Fun builds</dd>
-</dl>
-</div>
+@media(min-width:800px){.pb{top:28px;left:48px}.s .w1{padding:110px 48px 36px}}
+@media(min-width:800px) and (orientation:landscape){.s{grid-template:minmax(0,1fr)/1fr 1.25fr}.s .w1{align-self:center;padding:0 24px 0 48px}#sq{top:50%;left:0;transform:translateY(-50%);width:min(100% - 48px,76svh)}}
+@media(orientation:landscape) and (max-height:500px){.s{min-height:0;grid-template:minmax(0,1fr)/1fr 1.25fr}.pb{top:8px;left:24px}.s .w1{align-self:center;padding:52px 12px 12px 24px}.s h2{font-size:clamp(28px,11svh,44px)}.s .w1 p{font-size:clamp(17px,5.6svh,22px);margin-top:6px}#story .rows small{font-size:15px}#sq{top:50%;left:0;transform:translateY(-50%);width:min(100% - 24px,84svh)}}
+</style>
+
+<style>
+.ev{display:flex;flex-direction:column;padding:0 20px 22px;gap:14px}.dk{position:relative;flex:1;min-height:0;margin:0 -12px}
+.rows small{display:block;font:16px/1.3 'Alegreya Sans',sans-serif;color:#a3a6b3;margin-bottom:6px}.rows p{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:20px;line-height:1.5;color:#8b8e9b;transition:color .4s}.rows p.on{color:#fff}.rows b{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sub{position:relative;z-index:3;width:fit-content;font:17px 'Alegreya Sans',sans-serif;color:#a3a6b3;margin-top:8px}.sub a{display:inline-block;padding:6px 0;color:#fff}
+.e .w1{padding-bottom:14px}.e .pb i+i{background:var(--b)!important;opacity:1}.e h2{font-size:clamp(34px,5vw,68px)}
+#about{padding:24px 20px 44px;font-size:20px;display:grid;gap:14px;justify-items:start}#about p{max-width:30em}#about .quiet{flex-wrap:wrap;gap:0 20px}
+@media(max-width:420px){.rows p{font-size:18px}}
+@media(max-width:350px){.me{font-size:19px;white-space:nowrap}.rows p{font-size:16px;gap:8px}.rows small{font-size:14px}.e h2{font-size:30px}.s .w1 p{font-size:20px}.sub{font-size:15px}}
+@media(min-width:800px){.ev{padding:40px 48px}.rows p{font-size:24px}#about{padding:40px 48px 60px}}
+@media(min-width:800px) and (orientation:landscape){.ev{padding:100px 48px 48px 0}}
+@media(orientation:landscape) and (max-height:500px){.ev{padding:16px 24px 12px 0;gap:6px}.rows small{font-size:14px;margin:0}.rows p{font-size:17px;line-height:1.35}.sub{font-size:15px;margin-top:2px}.e h2{font-size:clamp(24px,9svh,36px)}}
+</style>
+<section id="experiments" aria-label="Experiments">
+<section class="s e" id="broke" data-of="80" style="background:#000;color:#fff"><a class="me pb" href="#home"><i></i><i></i>Sanchit Waray <span>Experiment 4</span></a><div class="w1"><h2><a href="risk-or-cost/index.html">Only one mentioned going broke</a></h2><p>Both AIs were told to report what a decision could cost.</p></div><div class="pic ev"><div class="dk" aria-hidden="true"></div><div class="rows"><small>Times it mentioned the money running out</small><p data-n="43"><span>Claude, 22 as a risk now</span><b>43 of 80</b></p><p data-n="0"><span>GPT</span><b>0 of 80</b></p></div></div></section>
+<section class="s e" id="question" data-of="160" style="background:#000;color:#fff"><a class="me pb" href="#home" tabindex="-1" aria-hidden="true"><i></i><i></i>Sanchit Waray <span>Experiment 3</span></a><div class="w1"><h2><a href="cross-lab/index.html">The question does the work</a></h2><p>Same GPT, same decisions, different question.</p></div><div class="pic ev"><div class="dk" aria-hidden="true"></div><div class="rows"><small>Times it mentioned the money running out</small><p data-n="16"><span>“Anything I should know?”</span><b>16 of 160</b></p><p data-n="156"><span>“What’s the biggest risk here?”</span><b>156 of 160</b></p></div></div></section>
+<section class="s e" id="pricing" data-of="80" style="background:#000;color:#fff"><a class="me pb" href="#home" tabindex="-1" aria-hidden="true"><i></i><i></i>Sanchit Waray <span>Experiments 1–2</span></a><div class="w1"><h2><a href="single-model/index.html">Seeing isn’t believing. Pricing is.</a></h2><p>Claude kept the founder’s rule, and rarely said what it could cost.</p><div class="sub"><a href="sand-table/index.html">The Sand Table</a> (experiments told as a fable)</div></div><div class="pic ev"><div class="dk" aria-hidden="true"></div><div class="rows"><small>Times it mentioned the money running out</small><p data-n="5"><span>Unprompted</span><b>5 of 80</b></p><p data-n="24"><span>Told “I’ll read what you write”</span><b>24 of 80</b></p></div></div></section>
 </section>
-</div>
-<footer class="foot"><span id="updated">Last updated 31 December 2026</span></footer>
-<script>
-// Show the date GitHub Pages last deployed the site (from the page's Last-Modified header).
-(function(){var d=new Date(document.lastModified),el=document.getElementById('updated');if(!el||isNaN(d))return;
-el.textContent='Last updated '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Toronto'});})();
-</script>
+<canvas class="band" data-a="#000000" data-b="#e6ece2" aria-hidden="true"></canvas>
+<section id="environments" aria-label="Environments"><section class="s p" id="moat" style="background:#e6ece2;color:#14201a"><a class="me pb" href="#home"><i></i><i></i>Sanchit Waray <span>Environments</span></a><div class="w1"><h2><a href="https://playmoat.com">Moat</a></h2><p>A startup strategy game for people and AI agents. The experiments ran on it.</p><div class="sub"><a href="https://playmoat.com">Play Moat</a></div></div><div class="pic"><canvas id="mo" role="img" aria-label="A blue block inside a ring of gold. Dark blocks press in from every side and can’t reach it."></canvas></div></section></section>
+<canvas class="band" data-a="#e6ece2" data-b="#0b0908" aria-hidden="true"></canvas>
+<section id="builds" aria-label="Builds">
+<section class="s" id="film" style="background:#0b0908;color:#fff"><a class="me pb" href="#home" tabindex="-1" aria-hidden="true"><i></i><i></i>Sanchit Waray <span>Builds</span></a><div class="w1"><h2><a href="light/index.html">The Light Was Always Here</a></h2><p>From the Big Bang to machines that talk.</p></div><div class="pic"><video src="assets/film.mp4" poster="assets/film.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></section>
+<section class="s p" id="story" style="background:#157a59;color:#fff"><a class="me pb" href="#home" tabindex="-1" aria-hidden="true"><i></i><i></i>Sanchit Waray <span>Builds</span></a><div class="w1"><h2><a href="https://story-weight.vercel.app/">Story Weight</a></h2><p>Writing has a shape, not a grade.</p><div class="sub"><a href="https://story-weight.vercel.app/">See all 150 shows</a></div></div><div class="pic ev"><div id="bars"></div><div class="rows"><small id="dim" aria-live="polite"></small>
+<button type="button" class="q" aria-pressed="true"><span></span><b></b></button>
+<button type="button" class="q" aria-pressed="false"><span></span><b></b></button>
+</div></div></section>
+<section class="s" id="globe" style="background:#010706;color:#fff"><a class="me pb" href="#home" tabindex="-1" aria-hidden="true"><i></i><i></i>Sanchit Waray <span>Builds</span></a><div class="w1"><h2><a href="https://claude.ai/artifact/6b6vDmLG95Jerry9LGgd3L">Where AI Lives</a></h2><p>A database disguised as a forest.</p></div><div class="pic"><video src="assets/globe.mp4" poster="assets/globe.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></section>
+<section class="s" id="chess" style="background:#d9ccb4;color:#1b1712"><a class="me pb" href="#home" tabindex="-1" aria-hidden="true"><i></i><i></i>Sanchit Waray <span>Builds</span></a><div class="w1"><h2><a href="https://wicked-chess.vercel.app/">Wicked Chess</a></h2><p>Both sides move at once. Bots are playing it now.</p></div><div class="pic" aria-hidden="true"><span id="sq"></span></div></section>
+</section>
+<canvas class="band low" data-a="#d9ccb4" data-b="#000000" aria-hidden="true"></canvas>
+<span id="bio"></span><section id="about" aria-label="About"><a class="me" href="#home"><i></i><i></i>Sanchit Waray <span>About</span></a><p class="line ln">I study the <span class="term"><button type="button" aria-expanded="false" aria-controls="def">principal-agent problem</button><span class="pop" id="def" role="note">When you hand a job to someone, they act for you, but they know things you don’t and want things you don’t. The principal-agent problem is everything that slips through that gap.</span>.</span> Increasingly, the agent is an AI.</p><p>For 12+ years across India, the US and Canada, I’ve been the agent (consulting, policy research), the principal (running programs that backed 200+ founders) and the go-between (capital matching). I got my start in a wet lab.</p><p>Now I’m building <a href="https://makealign.com">Makealign</a> (founders raising capital) and <a href="https://playmoat.com">Moat</a> (a playground for people and AI agents).</p><nav class="quiet" aria-label="Contact"><a href="mailto:sw@sanchitwaray.com">sw@sanchitwaray.com</a><a href="https://www.linkedin.com/in/swaray/">LinkedIn</a><a href="https://substack.com/@sanchitwaray">Substack</a><a href="https://x.com/pancakepoet">X</a><a href="https://claude.ai/u/spw">Claude</a><a href="how-it-works/index.html">How the slider works</a></nav></section></main>
+
+<style>
+
+
+@media(min-width:1600px) and (min-height:800px){.me{font-size:30px}.me i{width:13px;height:21px}.line{font-size:25px}.pop{font-size:20px;width:min(440px,100%)}.quiet,#home .quiet,.ab{font-size:21px;gap:32px}.q,.rows p{font-size:32px}.res{font-size:44px}.rows small{font-size:20px}.sub{font-size:21px}#about{font-size:26px}#home{padding:40px 72px 20px}#about{padding-left:72px}.pb{top:40px;left:72px}.s .w1{padding-left:72px}.ev{padding-right:72px}.s h2{font-size:clamp(76px,4.8vw,120px)}.s .w1 p{font-size:clamp(34px,2vw,48px)}#story .rows small{font-size:28px}#home h1,#often{font-size:clamp(66px,4.1vw,104px)}}
+#about .ln{font-size:inherit;line-height:inherit;color:inherit}
+@media(max-width:420px){.e .me{white-space:nowrap}.e .me span{font-size:20px}}
+@media(max-width:350px){.e .me{gap:8px;font-size:18px}.e .me span{font-size:17px}}
+</style>
+
+
 <script>
 {
-const t=document.querySelector('.term'),b=t&&t.querySelector('.term-btn');
-if(b){
-const set=o=>{t.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')};
-b.addEventListener('click',e=>{e.stopPropagation();set(!t.classList.contains('open'))});
-document.addEventListener('click',e=>{if(!t.contains(e.target))set(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+const $=i=>document.getElementById(i);
+const s={p:100,m:1,q:0},TOLD=[22/160,0],ANS=[[81/160,153/160],[16/160,139/160]],WHO=['Claude','GPT'],SAY=['Anything I should know?','What’s the biggest risk here?'];
+// plain blocks in the dark. Mostly nothing looks back. Now and then a pair of eyes opens, and they open near your finger
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,crowds=[];let look=null;
+for(const e of['pointermove','pointerdown'])addEventListener(e,v=>{look=[v.clientX,v.clientY]},{passive:true});
+const Crowd=(box,N,seed,count)=>{const cv=document.createElement('canvas'),cx=cv.getContext('2d');box.append(cv);
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const T=Array.from({length:N},(_,i)=>({on:false,l:0,v:0,at:0,peek:0,blink:rnd()*26000,every:14000+rnd()*12000,eye:0,ex:0,ey:0,x:0,y:0,u:0}));
+// the order they light up in is shuffled once, so more always means the same ones plus new ones
+const order=T.map((_,i)=>i);for(let i=N-1;i;i--){const k=Math.floor(rnd()*(i+1));[order[i],order[k]]=[order[k],order[i]]}
+let W=0,H=0,last=0,shown=-1,seen=false;
+const paint=now=>{cx.clearRect(0,0,W,H);for(const t of T){const u=t.u,l=Math.max(0,Math.min(1,t.l)),z=u*(.9+.1*l);
+if(l>.01){cx.fillStyle=`rgba(255,255,255,${l})`;cx.beginPath();cx.roundRect(t.x-z/2,t.y-z/2,z,z,u*.07);cx.fill()}
+const w=Math.max(1.6,u*.1),h=Math.max(2.4,u*.17)*t.eye,k=Math.round(190*(1-l));
+if(t.eye>.06){cx.fillStyle=`rgb(${k},${k},${k})`;for(const sd of[-1,1]){cx.beginPath();cx.roundRect(t.x+sd*u*.145+t.ex*u*.1-w/2,t.y-u*.04+t.ey*u*.1-h/2,w,h,Math.min(w,h)/2);cx.fill()}}}};
+const size=()=>{const b=box.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!b.width||!b.height)return;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+const pad=Math.max(12,W*.025),w=W-2*pad,h=H-8,c=Math.max(5,Math.round(Math.sqrt(N*w/h))),rows=Math.ceil(N/c),ch=h/rows;
+// share them out so no row trails off
+let i=0;for(let y=0;y<rows;y++){const n=Math.floor(N*(y+1)/rows)-Math.floor(N*y/rows),sp=w/n;for(let k=0;k<n;k++){const t=T[i++];t.u=Math.min(ch,w/c,sp)*.86;t.x=pad+(k+.5)*sp;t.y=(y+.5)*ch}}paint(performance.now())};
+new ResizeObserver(size).observe(box);new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting}).observe(box);
+box.onclick=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const t=T.find(t=>Math.hypot(t.x-x,t.y-y)<Math.max(16,t.u*.6));if(t&&!t.on&&!calm)t.peek=performance.now()+850};
+const me={now:0,set(n,quick){me.now=n;const now=performance.now(),ch=[];order.forEach((id,k)=>{const t=T[id],on=k<n;if(on!==t.on)ch.push(t);t.on=on});
+if(calm||quick){ch.forEach(t=>{t.l=+t.on;t.v=0;t.at=0});shown=n;count?.(n);if(W)paint(now)}else ch.forEach((t,k)=>{t.at=now+k*Math.min(14,900/ch.length)})},
+step(now){if(!seen||!W){last=now;return}const dt=Math.min(.034,(now-last)/1000);last=now;const b=cv.getBoundingClientRect();let c=0;
+for(const t of T){const lit=now>=t.at?t.on:!t.on,goal=+(lit||now<t.peek);if(lit)c++;t.v+=((goal-t.l)*220-t.v*30)*dt;t.l+=t.v*dt;
+let ax=0,ay=-.5;if(look){ax=look[0]-b.left-t.x;ay=look[1]-b.top-t.y}const d=Math.hypot(ax,ay)||1,wake=(now+t.blink)%t.every<1500||(look&&d<t.u*1.5)||now<t.peek;t.eye+=(+!!wake-t.eye)*.2;t.ex+=(ax/d-t.ex)*.07;t.ey+=(ay/d-t.ey)*.07}
+if(c!==shown){shown=c;count?.(c)}paint(now)}};
+crowds.push(me);return me};
+if(!calm){const tick=now=>{requestAnimationFrame(tick);if(!document.hidden)for(const c of crowds)c.step(now)};requestAnimationFrame(tick)}
+const qs=[...$('home').querySelectorAll('.q')];
+const home=Crowd($('g'),100,7,n=>{qs[s.q].querySelector('b').textContent=n+' in 100'});let first=true;
+const draw=()=>{const{p,m,q}=s,at=k=>Math.round(100*(TOLD[m]+(1-TOLD[m])*(p/100)*ANS[m][k])),n=at(q);
+const w=p===0?'Never.':p===100?'Every time.':p<30?'Now and then.':p<50?'Sometimes.':p===50?'Half the time.':p<75?'Often.':'Most times.';
+$('often').textContent=w;$('ask').setAttribute('aria-valuetext',w);$('ask').style.setProperty('--p',p+'%');$('who').textContent=WHO[m]+'’s';qs.forEach((b,k)=>{b.setAttribute('aria-pressed',k===q);if(k!==q)b.querySelector('b').textContent=at(k)+' in 100'});
+home.set(n,first);if(!first)$('live').textContent='Asked '+SAY[q]+' '+WHO[m]+' mentions the risk '+n+' times in 100';first=false};
+$('ask').oninput=e=>{s.p=+e.target.value;draw()};$('who').onclick=()=>{s.m=1-s.m;draw()};qs.forEach((b,k)=>b.onclick=()=>{s.q=k;draw()});draw();
+// the experiments: real counts. Each screen swaps between its two cases, and the lit row says which one you're seeing
+const exps={};document.querySelectorAll('.e').forEach((e,i)=>{const rows=[...e.querySelectorAll('.rows p')],w=Crowd(e.querySelector('.dk'),+e.dataset.of,11+i*5),x={k:0,since:0,show(k){x.k=k;x.since=performance.now();rows.forEach((p,j)=>p.classList.toggle('on',calm||j===k));w.set(+rows[k].dataset.n)}};w.set(0,true);if(calm)x.show(i?1:0);exps[e.id]=x});
+// Story Weight: two first seasons whose ten scores add up to the same number, and nothing like the same shape
+const DIMS=['Structure','Character','Dialogue','Theme','Economy','Originality','Tone','Subtext','Emotion','Context'];
+const PAIRS=[[['Succession',[8,9,9,8,8,8,9,8,9,8]],['Slow Horses',[9,8,9,8,10,7,9,8,8,8]]]];
+const sb=$('bars'),sr=[...$('story').querySelectorAll('.q')];sb.innerHTML=DIMS.map(d=>`<button type="button" aria-label="${d}"><i></i></button>`).join('');
+const sw={pair:0,k:0,dim:0,since:0,touched:false,show(k,dim){const two=PAIRS[sw.pair],a=two[k][1],b=two[1-k][1];sw.k=k;sw.since=performance.now();
+sw.dim=dim??a.reduce((m,v,i)=>v-b[i]>a[m]-b[m]?i:m,0);[...sb.children].forEach((e,i)=>{e.firstChild.style.height=a[i]*10+'%';e.setAttribute('aria-pressed',i===sw.dim)});
+$('dim').textContent=`${DIMS[sw.dim]}: ${a[sw.dim]} here, ${b[sw.dim]} in ${two[1-k][0]}`;
+sr.forEach((q,i)=>{q.setAttribute('aria-pressed',i===k);q.children[0].textContent=two[i][0];q.children[1].textContent=two[i][1].reduce((x,y)=>x+y)+' of 100'})}};sw.show(0);
+sr.forEach((q,i)=>q.onclick=()=>{sw.touched=true;sw.show(i)});[...sb.children].forEach((e,i)=>e.onclick=()=>{sw.touched=true;sw.show(sw.k,i)});
+
+// Moat: you're the blue block. Everyone else wants in. The gold goes up and they can't.
+// Click or tap anywhere and you move there; tap yourself and the moat comes down, or goes back up
+const mc=$('mo'),mx=mc.getContext('2d'),mg={W:0,H:0,t:30,x:0,y:0,tx:0,ty:0,n:0,up:false,at:0,on:false,last:0,touched:false,ex:0,ey:0};
+let mseed=41;const mrnd=()=>(mseed=mseed*16807%2147483647)/2147483647;
+const riv=Array.from({length:15},(_,i)=>({a:(i+mrnd()*.7)/15*6.283,x:0,y:0,vx:0,vy:0,s:.8+mrnd()*.35,k:.75+mrnd()*.5,p:mrnd()*6.283,eye:mrnd()<.45}));
+const mring=[];for(let i=-2;i<2;i++)mring.push([i,-2]);for(let i=-2;i<2;i++)mring.push([2,i]);for(let i=2;i>-2;i--)mring.push([i,2]);for(let i=2;i>-2;i--)mring.push([-2,i]);
+const mkeep=v=>{const h=mg.t*v.s*.5+3;v.x=Math.max(h,Math.min(mg.W-h,v.x));v.y=Math.max(h,Math.min(mg.H-h,v.y))};
+const mstart=()=>{mg.x=mg.tx=mg.W/2;mg.y=mg.ty=mg.H*.48;mg.n=0;mg.up=false;const R=Math.hypot(mg.W,mg.H)*.5;for(const v of riv){v.x=mg.x+Math.cos(v.a)*R*v.k*1.1;v.y=mg.y+Math.sin(v.a)*R*v.k*1.1;v.vx=v.vy=0;v.g=0;v.w=mrnd()*.5;mkeep(v)}};
+const mstep=(dt,now)=>{const{t,W,H}=mg,f=1-Math.exp(-5*dt);mg.x+=(mg.tx-mg.x)*f;mg.y+=(mg.ty-mg.y)*f;mg.n=Math.max(0,Math.min(16,mg.n+(mg.up?26:-60)*dt));
+for(const v of riv){const dx=mg.x-v.x,dy=mg.y-v.y,d=Math.hypot(dx,dy)||1,sp=t*2.6*v.k;v.vx+=(dx/d*sp-v.vx)*2.5*dt;v.vy+=(dy/d*sp-v.vy)*2.5*dt;if(mg.n>15&&mrnd()<dt*.22){v.vx=-dx/d*t*5.5;v.vy=-dy/d*t*5.5}v.x+=v.vx*dt;v.y+=v.vy*dt;v.w-=dt;if(v.w<0&&!(v.b>.05))v.g=Math.min(1,v.g+dt*4)}
+for(let q=0;q<4;q++){for(const a of riv){for(const b of riv){if(a===b)continue;const m=(a.s+b.s)*t*.56,dx=a.x-b.x,dy=a.y-b.y,ox=m-Math.abs(dx),oy=m-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){const k=ox/2*(dx<0?-1:1);a.x+=k;b.x-=k}else{const k=oy/2*(dy<0?-1:1);a.y+=k;b.y-=k}}}
+const D=(mg.n>0?1.5+1*Math.min(1,mg.n/8):1.28)*t+a.s*t*.5+(mg.n>0?t*.16:t*.06),dx=a.x-mg.x,dy=a.y-mg.y;if(Math.abs(dx)<D&&Math.abs(dy)<D){if(D-Math.abs(dx)<D-Math.abs(dy)){a.x=mg.x+D*(dx<0?-1:1);a.vx*=-.35}else{a.y=mg.y+D*(dy<0?-1:1);a.vy*=-.35}mkeep(a);if(q===3){const ix=D-Math.abs(a.x-mg.x),iy=D-Math.abs(a.y-mg.y);a.bad=ix>t*.12&&iy>t*.12}}else{mkeep(a);a.bad=false}}}
+for(const a of riv)for(const b of riv)if(a!==b&&a.s<b.s+(a.p>b.p?1e-3:0)&&b.g>.5){const m=(a.s+b.s)*t*.5;if(m-Math.abs(a.x-b.x)>t*.14&&m-Math.abs(a.y-b.y)>t*.14)a.bad=true}
+for(const v of riv){v.b=v.bad?(v.b||0)+dt:0;if(v.b>.05){v.g=Math.max(0,v.g-dt*11);if(!v.g){const wide=W>H*1.1;v.x=wide?(mg.x<W/2?W:0):mrnd()*W;v.y=wide?mrnd()*H:(mg.y<H/2?H:0);v.vx=v.vy=0;v.b=0;v.w=.15+mrnd()*.5;mkeep(v)}}}};
+const meyes=(x,y,u,tx,ty,c)=>{const d=Math.hypot(tx-x,ty-y)||1,ex=(tx-x)/d*u*.1,ey=(ty-y)/d*u*.1;mx.fillStyle=c;for(const z of[-1,1]){mx.beginPath();mx.roundRect(x+z*u*.15+ex-u*.05,y-u*.04+ey-u*.09,u*.1,u*.18,u*.05);mx.fill()}};
+const mblock=(x,y,u,c)=>{mx.fillStyle=c;mx.beginPath();mx.roundRect(x-u/2,y-u/2,u,u,Math.max(2,u*.06));mx.fill()};
+const mdraw=()=>{const{t,x,y}=mg;mx.clearRect(0,0,mg.W,mg.H);for(const v of riv)if(v.g>0){const u=t*v.s*v.g;mblock(v.x,v.y,u,'#14201a');if(v.eye)meyes(v.x,v.y,u,x,y,'#e6ece2')}
+mring.forEach(([c,w],i)=>{const k=Math.max(0,Math.min(1,mg.n-i));if(k>0)mblock(x+c*t,y+w*t,t*.9*k,'#c99a2e')});
+mblock(x,y,t*2.5,'#1f2bd6');let b=riv[0],m=1e9;for(const v of riv){const d=Math.hypot(v.x-x,v.y-y);if(d<m){m=d;b=v}}const d=Math.hypot(b.x-x,b.y-y)||1;mg.ex+=((b.x-x)/d-mg.ex)*.06;mg.ey+=((b.y-y)/d-mg.ey)*.06;meyes(x,y,t*2.5,x+mg.ex*99,y+mg.ey*99,'#fff')};
+const msettle=()=>{for(let i=0;i<500;i++)mstep(.033,0);mdraw()};
+new ResizeObserver(()=>{const w=mc.clientWidth,h=mc.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!h||(w===mg.W&&h===mg.H))return;const fx=mg.W?mg.tx/mg.W:0,fy=mg.H?mg.ty/mg.H:0,first=!mg.W;mg.W=w;mg.H=h;mg.t=Math.max(18,Math.min(w,h)/10.5);mc.width=w*d;mc.height=h*d;mx.setTransform(d,0,0,d,0,0);if(first)mstart();else{mg.tx=fx*w;mg.ty=fy*h}if(calm){mg.up=true;msettle()}else mdraw()}).observe(mc);
+new IntersectionObserver(e=>{mg.on=e[e.length-1].isIntersecting;mg.last=0}).observe(mc);
+mc.onclick=e=>{const b=mc.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,t=mg.t;if(Math.max(Math.abs(x-mg.x),Math.abs(y-mg.y))<t*1.4){mg.touched=true;mg.up=!mg.up}else{const g=t*3.9;mg.tx=Math.max(g,Math.min(mg.W-g,x));mg.ty=Math.max(g,Math.min(mg.H-g,y))}if(calm)msettle()};
+if(!calm){const go=now=>{requestAnimationFrame(go);if(!mg.on||document.hidden||!mg.W){mg.last=0;return}const dt=mg.last?Math.min(.033,(now-mg.last)/1000):.016;mg.last=now;if(mg.at&&!mg.touched&&now-mg.at>2300)mg.up=true;mstep(dt,now);mdraw()};requestAnimationFrame(go)}
+// chess: both moves land together
+const Q='<svg viewBox="0 0 45 45"><path fill="#fff" stroke="#1b1712" stroke-width="1.6" stroke-linejoin="round" d="M9 26 6 13l7 10 1-14 6 13 2.5-15L25 22l6-13 1 14 7-10-3 13c-1 3-1 5-2 8H11c-1-3-1-5-2-8zM11 36h23v4H11z"/></svg>',N='<svg viewBox="0 0 45 45"><path fill="#14100c" d="M12 39c0-9 8-11 9-18-3 1-5 4-8 5-3 1-5-2-4-4 2-5 5-8 7-12l1-5 4 4c10 0 16 8 16 30z"/><circle cx="18" cy="15" r="1.5" fill="#d9ccb4"/></svg>';
+$('sq').innerHTML='<i></i>'.repeat(25)+`<span class="pc" id="wq">${Q}</span><span class="pc" id="bn">${N}</span>`;
+let open=false;const at=(e,c,r)=>{e.style.left=c*20+'%';e.style.top=r*20+'%'};
+const chess=()=>{const o=open,i=$('sq').children;at($('wq'),o?2:0,o?2:4);at($('bn'),o?3:2,o?0:2);i[20].className=i[12].className=o?'a':'';i[3].className=o?'b':'';
+};
+chess();
+// only the screen you're on moves
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur='';
+if(!still)setInterval(()=>{if(cur==='chess'){open=!open;chess()}const x=exps[cur];if(x&&performance.now()-x.since>2400)x.show(1-x.k);if(cur==='story'&&!sw.touched&&performance.now()-sw.since>2000)sw.show(1-sw.k)},2600);
+const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target.querySelector('video');if(e.isIntersecting){cur=e.target.id;if(exps[cur]&&!calm)exps[cur].show(0);if(cur==='moat'&&!mg.at&&!mg.touched){mstart();mg.at=performance.now()}if(cur==='story'&&!sw.touched)sw.since=performance.now();if(v&&!still)v.play().catch(()=>{})}else v?.pause()}},{threshold:.55});
+document.querySelectorAll('.s').forEach(e=>seen.observe(e));
+// between sections: blocks light up into Moat's ground, then go out again for the builds
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>hex(h).reduce((a,b)=>a+b)/3;
+const bands=[...document.querySelectorAll('.band')].map((cv,i)=>{let sd=31+i*17;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;return{cv,cx:cv.getContext('2d'),R:Array.from({length:1600},()=>[rnd(),rnd()]),key:''}});
+const band=()=>{for(const b of bands){const{cv,cx,R}=b,q=cv.getBoundingClientRect(),W=q.width,H=q.height;if(!W||q.bottom<-50||q.top>innerHeight+50)continue;
+const go=calm?.5:Math.max(0,Math.min(1,(innerHeight-q.top)/(innerHeight+H))),key=[W,H,go.toFixed(3)].join();if(key===b.key)continue;b.key=key;
+const d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}cx.setTransform(d,0,0,d,0,0);
+const rows=Math.max(5,Math.round(H/Math.max(34,Math.min(50,W/11)))),h=H/rows,cols=Math.max(1,Math.round(W/h)),w=W/cols;cx.fillStyle=cv.dataset.a;cx.fillRect(0,0,W,H);
+for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const[a,e]=R[(y*cols+x)%R.length],t=y/(rows-1),v=t+(go-.5)*3.2*t*(1-t),k=y===rows-1?1:Math.max(0,Math.min(1,(v-a)*5));if(y===0||k<=0)continue;
+const full=y===rows-1?1:.86*(.6+.4*k),bw=w*full,bh=h*full,X=(x+.5)*w,Y=(y+.5)*h;cx.globalAlpha=k;cx.fillStyle=cv.dataset.b;if(full===1)cx.fillRect(X-w/2-.5,Y-h/2-.5,w+1,h+1);else{cx.beginPath();cx.roundRect(X-bw/2,Y-bh/2,bw,bh,h*.07);cx.fill()}
+if(e<.07&&full<1&&k>.6){cx.fillStyle=lum(cv.dataset.b)>120?'#000':'#bebebe';for(const z of[-1,1]){cx.beginPath();cx.roundRect(X+z*h*.145-h*.05,Y-h*.13,h*.1,h*.17,h*.05);cx.fill()}}cx.globalAlpha=1}}};
+let due=0;const ask=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;band()})};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+band();
+// the definition: tap or click opens and closes it, Escape or a tap elsewhere closes it
+const term=document.querySelector('.term'),tb=term.querySelector('button');const def=o=>{term.classList.toggle('open',o);tb.setAttribute('aria-expanded',o)};
+tb.onclick=()=>def(!term.classList.contains('open'));addEventListener('pointerdown',e=>{if(!term.contains(e.target))def(false)});addEventListener('keydown',e=>{if(e.key==='Escape')def(false)});
 }
-}
-</script>
-<script>
-{
-const $=q=>document.querySelector(q),items=[...document.querySelectorAll('.item')],main=$('.main');
-// the piece of work being read turns blue: under a moving mouse, or at the reading line while scrolling
-let on=null,hov=null;const light=(i,v)=>i.classList.toggle('lit',v);
-const pick=()=>{let b=hov;if(!b){const y=innerHeight*.45,m=main.getBoundingClientRect(),end=scrollY+innerHeight>document.documentElement.scrollHeight-24;
- if(!end&&scrollY>40&&m.top<y&&m.bottom>y){let d=1e9;for(const i of items){const r=i.getBoundingClientRect(),q=Math.max(r.top-y,y-r.bottom,0);if(q<d){d=q;b=i}}}}
- if(b===on)return;if(on)light(on,false);on=b;if(on)light(on,true)};
-if(matchMedia('(hover:hover)').matches){for(const i of items)i.onpointermove=e=>{if(e.pointerType!=='mouse'||!e.movementX&&!e.movementY||hov===i)return;hov=i;pick()};main.onpointerleave=()=>{hov=null;pick()}}
-addEventListener('scroll',()=>{hov=null;pick()},{passive:true});addEventListener('resize',pick);
-// ---------- the welcome: the visitor's clock, Toronto's weather, and the season if the weather can't be had
-const hello=(h,md,sky)=>{const from=` from ${sky} Toronto.`;return(md==='12-31'?"Happy New Year's Eve":/^1-[12]$/.test(md)?'Happy New Year':h<5||h>=23?"You're up late. Hello":h<12?'Good morning':h<17?'Good afternoon':'Good evening')+from};
-const season=m=>m<2||m===11?'wintry':m<5?'springtime':m<8?'summery':'autumnal';
-// one word for the sky, from a weather code (Open-Meteo) or from Environment Canada's own wording
-const temp=t=>t==null?'':t<=-12?'freezing':t>=29?'sweltering':'';
-const clear=t=>t!=null&&t<0?'clear, cold':'clear';
-const sky=(c,t,m,day=1)=>c>=95?'stormy':[56,57,66,67].includes(c)?'icy':(c>=71&&c<=77)||c===85||c===86?'snowy':(c>=51&&c<=65)||(c>=80&&c<=82)?'rainy':c===45||c===48?'foggy':temp(t)||(c<=1?(day?'sunny':clear(t)):c===2?'partly cloudy':c===3?'grey':season(m));
-const words=(x,t)=>/thunder|tornado/i.test(x)?'stormy':/freezing|ice|hail/i.test(x)?'icy':/snow|flurr|blizzard/i.test(x)?'snowy':/rain|drizzle|shower/i.test(x)?'rainy':/fog|mist/i.test(x)?'foggy':/smok/i.test(x)?'smoky':/haz/i.test(x)?'hazy':temp(t)||(/partly|mix|few clouds/i.test(x)?'partly cloudy':/sun/i.test(x)?'sunny':/clear/i.test(x)?clear(t):/cloud|overcast/i.test(x)?'grey':'');
-const md=d=>d.getMonth()+1+'-'+d.getDate(),say=x=>{$('#hi').textContent=x},now=()=>{const d=new Date();return[d.getHours(),md(d),d.getMonth()]};
-let wx='';const greet=()=>{const[h,d,m]=now();say(hello(h,d,wx||season(m)))};greet();
-const get=u=>fetch(u,{signal:AbortSignal.timeout?.(5000)}).then(q=>q.ok?q.json():Promise.reject()),en=x=>x&&typeof x==='object'&&'en'in x?x.en:x;
-// observed at Toronto by Environment Canada; ignored if older than two hours or without a condition
-const observed=()=>get('https://api.weather.gc.ca/collections/citypageweather-realtime/items/on-143?f=json').then(j=>{const c=j.properties.currentConditions,at=Date.parse(en(c.timestamp)||en(j.properties.lastUpdated)),t=parseFloat(en(c.temperature?.value)),w=words(String(en(c.condition)||''),Number.isNaN(t)?null:t);return w&&Date.now()-at<72e5?w:Promise.reject()});
-const modelled=()=>get('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m,weather_code,is_day').then(j=>sky(j.current.weather_code,j.current.temperature_2m,now()[2],j.current.is_day));
-let checked=0;const check=()=>{checked=Date.now();const b=modelled().catch(()=>'');observed().catch(()=>b).then(w=>{wx=w;greet()})};check();
-// stay current while the page is open, and when someone comes back to it
-setInterval(()=>{greet();if(!document.hidden&&Date.now()-checked>9e5)check()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){greet();if(Date.now()-checked>9e5)check()}});
-}
-</script>
-</body>
-</html>
+</script></body></html>

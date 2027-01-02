@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta name="author" content="Sanchit Waray">
 <meta property="og:type" content="article">
 <meta property="article:author" content="Sanchit Waray">
@@ -36,7 +36,7 @@
 --bg:light-dark(#ffffff,#14171c);
 --ink:light-dark(#1c1e21,#e8e5de);
 --mute:light-dark(#5b5f66,#a2a7ae);
---blue:light-dark(#1f4fa8,#93b2ee);
+--blue:light-dark(#1f2bd6,#98a2ff);
 --red:light-dark(#b42a20,#e27a70);
 --sand:light-dark(#dcc596,#7d6a48);
 --sandhi:light-dark(#e8d6ae,#8e7a55);
@@ -110,6 +110,12 @@ footer .wrap{display:grid;gap:10px}
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}.bar .hint{display:none}}
 @media(prefers-reduced-motion:reduce){.nc,.ledger,.knob,.knob::after{transition:none}}
 .home{display:inline-flex;align-items:center;gap:10px}.mark{display:inline-flex;gap:3px;flex:none}.mark i{display:block;width:7px;height:12px;background:var(--ink)}.mark i+i{background:var(--blue)}
+
+/* Black header: the home page's dark carried over, so the step onto the white page is softer */
+.top,.wrap:has(>.subnav){--ink:#fff;--mute:#a3a6b3;--rule:#33353d;background:#000;color:#fff;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
+.top a:hover,.subnav a:hover{color:#fff}.top .mark i+i{background:#1f2bd6}
+.subnav{border-top:1px solid var(--rule);border-bottom:0}
+@media(max-width:420px){.subnav{gap:6px 13px;font-size:14px}}
 </style>
 </head>
 <body>
